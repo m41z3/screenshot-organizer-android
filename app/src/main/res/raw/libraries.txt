@@ -1,0 +1,16 @@
+This app includes the following libraries and icons, licensed under the Apache License, Version 2.0:
+
+AndroidX, Jetpack Compose, Material 3:
+Copyright The Android Open Source Project
+
+Kotlin, kotlinx.coroutines, kotlinx.serialization, JetBrains Java Annotations:
+Copyright JetBrains s.r.o. and contributors
+
+Guava ListenableFuture:
+Copyright The Guava Authors
+
+JSpecify:
+Copyright The JSpecify Authors
+
+Material Icons (arrows, check mark, close, add, full screen, return, settings):
+Copyright Google LLC

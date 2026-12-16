@@ -1,0 +1,11 @@
+buildscript {
+    dependencies {
+        // AGP bringt Kotlin mit; hier wird dieselbe Version wie beim Compose-Plugin festgelegt.
+        classpath(libs.kotlin.gradle.plugin)
+    }
+}
+
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.kotlin.compose) apply false
+}
