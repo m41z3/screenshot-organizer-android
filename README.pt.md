@@ -181,6 +181,7 @@ Para comparar, execute `apksigner verify --print-certs` com o APK. A ferramenta 
 - <b>Temas misturados:</b> se você pesquisou duas coisas ao mesmo tempo, elas ficam na mesma sessão. Desmarque imagens antes de mover ou tente uma pausa mais curta.
 - <b>Pasta de origem:</b> o app lê todas as pastas chamadas `Screenshots`. Imagens movidas para outro lugar não aparecem mais na lista, mas continuam acessíveis pela viagem no tempo.
 - <b>Pastas vazias:</b> o Android só informa pastas que contêm imagens. Para usar uma pasta vazia em `DCIM`, digite o nome dela.
+- <b>Backup:</b> O app move imagens e não apaga nenhuma. Mesmo assim, faça antes um backup das imagens importantes, pois até um software testado pode ter erros. O uso é sem garantia; veja os detalhes na [licença](LICENSE).
 
 ## Desenvolvimento
 

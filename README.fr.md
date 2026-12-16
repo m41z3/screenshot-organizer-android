@@ -182,6 +182,7 @@ Pour la comparer, exécutez `apksigner verify --print-certs` sur l’APK. L’ou
 - **Sujets mélangés :** si vous avez fait des recherches sur deux sujets à la fois, ils se retrouvent dans la même session. Désélectionnez des images avant le déplacement ou essayez une pause plus courte.
 - **Dossier source :** l’application lit tous les dossiers nommés `Screenshots`. Les images déplacées ailleurs n’apparaissent plus dans la liste, mais restent accessibles en voyageant dans le temps.
 - **Dossiers vides :** Android ne signale que les dossiers contenant des images. Pour utiliser un dossier vide de `DCIM`, saisissez son nom.
+- <b>Sauvegarde :</b> L’application déplace des images et n’en supprime aucune. Sauvegardez tout de même d’abord les images importantes, car même un logiciel testé peut contenir des erreurs. L’utilisation se fait sans garantie, voir la [licence](LICENSE).
 
 ## Développement
 

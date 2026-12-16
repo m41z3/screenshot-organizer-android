@@ -181,6 +181,7 @@ Untuk membandingkannya, jalankan `apksigner verify --print-certs` pada APK. Alat
 - <b>Topik bercampur:</b> jika Anda mencari dua hal sekaligus, keduanya masuk ke sesi yang sama. Batalkan pilihan gambar sebelum memindahkan, atau coba jeda yang lebih pendek.
 - <b>Folder sumber:</b> aplikasi membaca setiap folder bernama `Screenshots`. Gambar yang dipindahkan ke tempat lain tidak lagi muncul di daftar, tetapi tetap dapat dijangkau lewat perjalanan waktu.
 - <b>Folder kosong:</b> Android hanya melaporkan folder yang berisi gambar. Untuk memakai folder kosong di `DCIM`, ketik namanya.
+- <b>Cadangan:</b> Aplikasi memindahkan gambar dan tidak menghapusnya. Meski begitu, cadangkan dahulu gambar penting, karena perangkat lunak yang sudah diuji pun bisa memiliki kesalahan. Penggunaan tanpa jaminan, lihat [lisensi](LICENSE).
 
 ## Pengembangan
 

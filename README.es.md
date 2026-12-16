@@ -181,6 +181,7 @@ Para compararla, ejecuta `apksigner verify --print-certs` con el APK. La herrami
 - <b>Temas mezclados:</b> si buscaste dos cosas a la vez, acabarán en la misma sesión. Desmarca imágenes antes de mover o prueba una pausa más corta.
 - <b>Carpeta de origen:</b> la app lee todas las carpetas llamadas `Screenshots`. Las imágenes que muevas a otro lugar dejan de aparecer en la lista, pero puedes llegar a ellas viajando en el tiempo.
 - <b>Carpetas vacías:</b> Android solo informa de carpetas con imágenes. Para usar una carpeta vacía de `DCIM`, escribe su nombre.
+- <b>Copia de seguridad:</b> La app mueve imágenes y no borra ninguna. Aun así, guarda antes una copia de las imágenes importantes, porque incluso el software probado puede tener errores. Se ofrece sin garantía; más detalles en la [licencia](LICENSE).
 
 ## Desarrollo
 

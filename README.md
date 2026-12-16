@@ -182,6 +182,7 @@ To compare it, run `apksigner verify --print-certs` on the APK. The tool is part
 - **Mixed topics:** If you researched two things at once, they end up in the same session. Deselect images before moving, or try a shorter break.
 - **Source folder:** The app reads every folder named `Screenshots`. Images you have moved elsewhere no longer appear in the list, but you can still reach them by time travel.
 - **Empty folders:** Android only reports folders that contain images. To use an empty folder in `DCIM`, type its name.
+- <b>Backup:</b> The app moves images and does not delete any. Back up important images first anyway, because even tested software can have bugs. Use is without warranty, see the [license](LICENSE) for details.
 
 ## Development
 

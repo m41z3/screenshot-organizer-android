@@ -182,6 +182,7 @@ Zum Vergleichen führst du `apksigner verify --print-certs` mit der APK aus. Das
 - **Gemischte Themen:** Wenn du zu zwei Dingen gleichzeitig recherchiert hast, landen sie in derselben Sitzung. Wähle Bilder vor dem Verschieben ab oder stelle eine kürzere Pause ein.
 - **Quellordner:** Die App liest jeden Ordner namens `Screenshots`. Verschobene Bilder erscheinen nicht mehr in der Liste, per Zeitreise erreichst du sie weiterhin.
 - **Leere Ordner:** Android meldet nur Ordner, die Bilder enthalten. Um einen leeren Ordner in `DCIM` zu nutzen, tippe seinen Namen ein.
+- <b>Sicherung:</b> Die App verschiebt Bilder und löscht keine. Sichere wichtige Bilder trotzdem vorher, denn auch getestete Software kann Fehler haben. Die Nutzung erfolgt ohne Gewähr, Näheres steht in der [Lizenz](LICENSE).
 
 ## Entwicklung
 
