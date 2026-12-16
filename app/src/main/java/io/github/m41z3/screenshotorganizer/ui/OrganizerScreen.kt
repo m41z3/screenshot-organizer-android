@@ -13,13 +13,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -237,10 +242,20 @@ private fun MessageBar(message: Message?, viewModel: MainViewModel, modifier: Mo
         val result = host.showSnackbar(
             message = text,
             actionLabel = if (canUndo) resources.getString(R.string.undo) else null,
+            withDismissAction = true,
             duration = if (canUndo) SnackbarDuration.Long else SnackbarDuration.Short,
         )
         viewModel.onMessageShown()
         if (result == SnackbarResult.ActionPerformed) viewModel.undo()
     }
-    SnackbarHost(host, modifier.navigationBarsPadding())
+    SnackbarHost(host, modifier.navigationBarsPadding()) { data ->
+        // Close with the X button or by swiping sideways, so the next move need not wait.
+        key(data) {
+            val swipe = rememberSwipeToDismissBoxState()
+            LaunchedEffect(swipe.currentValue) {
+                if (swipe.currentValue != SwipeToDismissBoxValue.Settled) data.dismiss()
+            }
+            SwipeToDismissBox(state = swipe, backgroundContent = {}) { Snackbar(data) }
+        }
+    }
 }
