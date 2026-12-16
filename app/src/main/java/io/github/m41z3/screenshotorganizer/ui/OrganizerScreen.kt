@@ -99,11 +99,29 @@ private fun MainPage(
     }
 
     var openSessionId by rememberSaveable { mutableStateOf<Long?>(null) }
+    // Die Bilder der offenen Sitzung. Daran wird sie wiedererkannt, wenn ihr erstes Bild verschoben
+    // wurde oder nach dem Rückgängigmachen zurückkommt.
+    var openIds by rememberSaveable { mutableStateOf(LongArray(0)) }
     var travel by rememberSaveable(stateSaver = Travel.Saver) { mutableStateOf(null) }
     val selection = rememberSaveable(saver = Selection.Saver) { Selection() }
     val byId = remember(state.all) { state.all.associateBy { it.id } }
     var toMove by remember { mutableStateOf<List<Screenshot>>(emptyList()) }
-    val openSession = state.sessions.find { it.id == openSessionId }
+    val openSession = openSessionId?.let { id ->
+        state.sessions.find { it.id == id }
+            ?: state.sessions.maxByOrNull { session -> session.screenshots.count { it.id in openIds } }
+                ?.takeIf { session -> session.screenshots.any { it.id in openIds } }
+    }
+    LaunchedEffect(openSession) {
+        if (openSession != null) {
+            openSessionId = openSession.id
+            openIds = openSession.screenshots.map { it.id }.toLongArray()
+        }
+    }
+    // Ist die ganze Sitzung verschoben, wartet sie nur, solange es noch rückgängig gemacht werden kann.
+    val waiting = state.loading || state.moving || state.message != null
+    LaunchedEffect(openSession == null, waiting) {
+        if (openSession == null && !waiting) openSessionId = null
+    }
 
     // Nach dem Verschieben soll nichts weiter zum Verschieben vorgemerkt sein.
     LaunchedEffect(state.message) { if (state.message is Message.Moved) selection.forgetSorted(byId) }
@@ -136,6 +154,7 @@ private fun MainPage(
                 onOpen = {
                     selection.clear()
                     openSessionId = it.id
+                    openIds = it.screenshots.map { shot -> shot.id }.toLongArray()
                 },
                 onMove = { toMove = it.screenshots },
                 onRetry = viewModel::refresh,

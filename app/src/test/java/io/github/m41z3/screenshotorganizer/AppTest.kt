@@ -48,6 +48,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import io.github.m41z3.screenshotorganizer.data.PreviewSize
@@ -352,6 +353,32 @@ class AppTest {
         save("sprache_ar_reise")
         compose.onNodeWithText(app.getString(R.string.trail), substring = true).performClick()
         save("sprache_ar_verlauf")
+    }
+
+    /** Verschiebt über die App, wie nach Androids Rückfrage. */
+    private fun moveInApp(ids: List<Long>) {
+        lateinit var vm: MainViewModel
+        scenario!!.onActivity { vm = ViewModelProvider(it, MainViewModel.Factory)[MainViewModel::class.java] }
+        vm.move(vm.state.value.sessions.flatMap { it.screenshots }.filter { it.id in ids }, "DCIM/Neu/")
+        compose.waitForIdle()
+        vm.onConsentResult(granted = true)
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Rückgängig").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test
+    fun `Rueckgaengig bleibt in der Sitzung`() {
+        start()
+        compose.onNodeWithText("Gestern, 20:00 – 20:24").performClick()
+        // Auch ohne ihr erstes Bild bleibt die Sitzung offen.
+        moveInApp(listOf(11))
+        compose.onNodeWithText("6 von 6 ausgewählt").assertIsDisplayed()
+        compose.onNodeWithText("Rückgängig").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("7 von 7 ausgewählt").fetchSemanticsNodes().isNotEmpty() }
+        // Ist die ganze Sitzung weg, kommt sie mit Rückgängig wieder.
+        moveInApp((11L..17L).toList())
+        compose.onNodeWithText("13 Bilder in 3 Sitzungen").assertIsDisplayed()
+        compose.onNodeWithText("Rückgängig").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("7 von 7 ausgewählt").fetchSemanticsNodes().isNotEmpty() }
     }
 
     // --- Zeitreise ---
