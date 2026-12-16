@@ -1,6 +1,6 @@
 # Privacy policy
 
-[Deutsch](PRIVACY.de.md) · Last updated: December 15, 2026
+[Deutsch](PRIVACY.de.md) · Last updated: December 17, 2026
 
 This policy covers the Android app **Screenshot Organizer** and its project page on GitHub. Developer and contact: [m41z3](https://github.com/m41z3).
 
@@ -16,10 +16,11 @@ The app works entirely on your phone. It has no internet permission, no account,
 | The images themselves | Show thumbnails and full-size views | No, only held in memory |
 | Up to four recently used folders | Suggest them when moving | Yes, on your phone |
 | Settings such as theme and session break, and which hints you have seen | Remember your choices | Yes, on your phone |
+| Text recognized in your screenshots (optional, on by default) | Search screenshots by their text | Yes, on your phone, until you turn text recognition off |
 
-When you move images, Android changes their folder. The images themselves are not altered. The app does not evaluate what your images show and does not make automated decisions about you.
+When you move images, Android changes their folder. The images themselves are not altered. Apart from the optional text recognition, the app does not evaluate what your images show, and it makes no automated decisions about you. Text recognition (Tesseract) runs entirely on your phone, also in the background, and sends nothing anywhere. You can turn it off in the settings at any time, which deletes all recognized text.
 
-Stored settings are excluded from Android’s cloud backup and are deleted when you uninstall the app. If you move to a new phone, the manufacturer’s transfer tool may copy them directly. Images you have moved stay where they are.
+Stored settings and recognized text are excluded from Android’s cloud backup and are deleted when you uninstall the app. If you move to a new phone, the manufacturer’s transfer tool may copy them directly. Images you have moved stay where they are.
 
 ## Permissions
 

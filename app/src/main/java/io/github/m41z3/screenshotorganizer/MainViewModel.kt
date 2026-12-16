@@ -18,6 +18,7 @@ import io.github.m41z3.screenshotorganizer.data.Session
 import io.github.m41z3.screenshotorganizer.data.SettingsRepository
 import io.github.m41z3.screenshotorganizer.data.folderName
 import io.github.m41z3.screenshotorganizer.data.groupIntoSessions
+import io.github.m41z3.screenshotorganizer.ocr.TextRecognition
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -56,6 +57,7 @@ class MainViewModel(
     private val repository: MediaRepository,
     private val settings: SettingsRepository,
     private val saved: SavedStateHandle,
+    val textRecognition: TextRecognition,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(UiState(showManageMediaHint = !repository.manageMediaHintDismissed))
@@ -85,6 +87,7 @@ class MainViewModel(
     private suspend fun reload() {
         try {
             val library = repository.load()
+            textRecognition.schedule()
             screenshots = library.screenshots
             val byPath = library.folders.associateBy { it.path }
             _state.update {
@@ -205,7 +208,7 @@ class MainViewModel(
         val Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as OrganizerApp
-                MainViewModel(app.repository, app.settings, createSavedStateHandle())
+                MainViewModel(app.repository, app.settings, createSavedStateHandle(), app.textRecognition)
             }
         }
     }

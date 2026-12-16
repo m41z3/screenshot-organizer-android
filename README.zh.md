@@ -115,15 +115,16 @@
 
 <table>
   <tr>
-    <td width="36%" align="center" rowspan="7"><img src="docs/zh/settings.png" width="250" alt="深色主题下的设置"></td>
+    <td width="36%" align="center" rowspan="8"><img src="docs/zh/settings.png" width="250" alt="深色主题下的设置"></td>
     <td><b>整理</b><br>时段附有缩略图、时间和应用。可将整个时段或单张图片移动到 <code>DCIM</code> 和 <code>Pictures</code> 下的文件夹，并支持撤销。已有相似截图的文件夹会优先推荐。</td>
   </tr>
   <tr><td><b>时光旅行</b><br>查看所有时段中的相似截图，以及按时间分布的柱状图。滑动、点按或拖动即可旅行。</td></tr>
   <tr><td><b>旅程记录</b><br>用一条红线画出你的时光路线。查看浏览过的图片，取消选择其中一些，按时间范围或应用筛选，并一次移动多张图片。</td></tr>
+  <tr><td><b>搜索</b><br>点按放大镜，按截图中的文字查找截图。文字识别完全在你的手机上运行，支持全部十二种语言，并可随时关闭。</td></tr>
   <tr><td><b>外观</b><br>浅色和深色主题，壁纸配色（Android 12 及以上）或四种固定颜色，三种预览图大小。</td></tr>
   <tr><td><b>无障碍</b><br>高对比度主题，适配大字体（已在 200% 下测试），为屏幕阅读器提供清晰的描述。如果在 Android 中关闭了动画，则不显示隧道效果。</td></tr>
   <tr><td><b>语言</b><br>支持十二种语言，可在应用内选择：简体中文、阿拉伯语、孟加拉语、德语、英语、法语、印地语、印度尼西亚语、葡萄牙语、俄语、西班牙语和乌尔都语。</td></tr>
-  <tr><td><b>简单省心</b><br>无需账号，没有数据库，没有后台服务。应用显示的始终是手机上的实际内容。</td></tr>
+  <tr><td><b>简单省心</b><br>无需账号，不联网，无广告。应用始终显示手机上的实际内容。只有文字识别会在后台读取新截图，并把文字保存在应用内部的一个文件中。</td></tr>
 </table>
 
 ## 安装
@@ -158,7 +159,7 @@
 
 本应用借助人工智能开发。创意（时段、时光旅行和旅程记录）、决策以及在真实手机上的测试由我完成。大部分代码、测试、翻译、插图和本文档由 Anthropic 的人工智能模型 **Claude Opus 5.5**（`claude-opus-5-5`）按照我的要求编写。提交会将该模型列为共同作者（`Co-Authored-By: Claude Opus 5.5`）。应用在发布前以非公开方式开发，因此提交历史从首个公开版本开始。
 
-**应用本身不包含人工智能。** 它不会分析你的图片内容。时段仅根据截图时间划分，应用名称取自文件名。时光旅行也只比较这些名称。
+**除可关闭的文字识别外，应用不包含人工智能。** 为了搜索，开源引擎 Tesseract 用一个小型神经网络读取截图中的文字，完全在你的手机上进行。关闭后会删除所有已识别的文字。时段仅根据截图时间划分，应用名称来自文件名。时光旅行也只比较这些名称。
 
 ### 哪些已经检查，哪些还没有
 
@@ -186,7 +187,7 @@
 
 ## 开发
 
-使用 Kotlin、Jetpack Compose 和 Material 3 编写。仅使用 Google 的 AndroidX 库和 Kotlin 自身的库，所有版本列于 [`gradle/libs.versions.toml`](gradle/libs.versions.toml)。
+使用 Kotlin、Jetpack Compose 和 Material 3 编写。除 Google 的 AndroidX 库和 Kotlin 自带的库外，只使用文字识别引擎 [Tesseract](https://github.com/tesseract-ocr/tesseract)，通过 [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android) 从源代码构建。所有版本见 [`gradle/libs.versions.toml`](gradle/libs.versions.toml)。
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/zh/code-dark.svg">
@@ -199,6 +200,8 @@
 | `data/TimeTravel.kt` | 查找相似的截图和文件夹，将时间划分为柱形 |
 | `data/Folder.kt` | 文件夹及新名称的规则 |
 | `data/MediaRepository.kt` | 访问 Android 媒体库的唯一入口 |
+| `data/TextSearch.kt`、`data/TextIndex.kt` | 简化识别出的文字，即使有少量识别错误也能找到结果，并保存文字 |
+| `ocr/` | 在后台用 Tesseract 识别文字 |
 | `data/SettingsRepository.kt` | 外观和时段间隔；语言由 Android 保存 |
 | `MainViewModel.kt` | 加载、移动、撤销 |
 | `ui/` | Compose 界面 |
@@ -210,6 +213,8 @@
 ```
 ./gradlew testDebugUnitTest assembleDebug
 ```
+
+Tesseract 以 Git 子模块形式位于 `third_party/`。请用 `git clone --recurse-submodules` 克隆，或之后运行 `git submodule update --init`。构建需要 Android NDK。
 
 <details>
 <summary><b>构建签名版本</b></summary>

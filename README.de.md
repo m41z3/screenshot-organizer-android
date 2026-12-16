@@ -115,15 +115,16 @@ Als ähnlich gelten Screenshots aus **derselben App**. Deren Namen liest Screens
 
 <table>
   <tr>
-    <td width="36%" align="center" rowspan="7"><img src="docs/de/settings.png" width="250" alt="Einstellungen im dunklen Design"></td>
+    <td width="36%" align="center" rowspan="8"><img src="docs/de/settings.png" width="250" alt="Einstellungen im dunklen Design"></td>
     <td><b>Sortieren</b><br>Sitzungen mit Vorschaubildern, Uhrzeit und Apps. Verschiebe ganze Sitzungen oder einzelne Bilder in Ordner unter <code>DCIM</code> und <code>Pictures</code>, mit Rückgängig-Funktion. Ordner, in denen schon ähnliche Screenshots liegen, stehen ganz oben.</td>
   </tr>
   <tr><td><b>Zeitreise</b><br>Ähnliche Screenshots aus allen Sitzungen und ein Balkendiagramm über die Zeit. Du reist durch Wischen, Tippen oder Ziehen.</td></tr>
   <tr><td><b>Reiseverlauf</b><br>Deine Route durch die Zeit als roter Faden. Sieh dir die besuchten Bilder an, wähle einzelne ab, filtere nach Zeitraum oder App und verschiebe viele auf einmal.</td></tr>
+  <tr><td><b>Suche</b><br>Tippe auf die Lupe und finde Screenshots über den Text darauf. Die Texterkennung läuft ganz auf deinem Handy, liest alle zwölf Sprachen und lässt sich jederzeit abschalten.</td></tr>
   <tr><td><b>Aussehen</b><br>Helles und dunkles Design, Farben aus dem Hintergrundbild (ab Android 12) oder vier feste Farben, drei Vorschaugrößen.</td></tr>
   <tr><td><b>Barrierefreiheit</b><br>Design mit hohem Kontrast, Anpassung an große Schrift (getestet bei 200 %), eindeutige Beschreibungen für Screenreader. Sind Animationen in Android abgeschaltet, entfällt der Tunneleffekt.</td></tr>
   <tr><td><b>Sprachen</b><br>Zwölf Sprachen, in der App wählbar: Deutsch, Arabisch, Bengalisch, vereinfachtes Chinesisch, Englisch, Französisch, Hindi, Indonesisch, Portugiesisch, Russisch, Spanisch und Urdu.</td></tr>
-  <tr><td><b>Wartungsarm</b><br>Kein Konto, keine Datenbank, kein Hintergrunddienst. Die App zeigt immer, was auf deinem Handy liegt.</td></tr>
+  <tr><td><b>Wartungsarm</b><br>Kein Konto, kein Internet, keine Werbung. Die App zeigt immer, was auf deinem Handy liegt. Nur die Texterkennung liest neue Screenshots im Hintergrund und legt deren Text in einer Datei innerhalb der App ab.</td></tr>
 </table>
 
 ## Installation
@@ -158,7 +159,7 @@ Ich habe die GNU General Public License (GPL) gewählt, damit dieser gute Wille 
 
 Diese App wurde mit KI entwickelt. Die Ideen (Sitzungen, Zeitreise und Reiseverlauf), die Entscheidungen und die Tests auf einem echten Handy stammen von mir. Den größten Teil des Codes, der Tests, der Übersetzungen, der Grafiken und dieser Dokumentation hat **Claude Opus 5.5** (`claude-opus-5-5`), ein KI-Modell von Anthropic, nach meinen Vorgaben geschrieben. Commits nennen das Modell als Mitautor (`Co-Authored-By: Claude Opus 5.5`). Bis zur Veröffentlichung wurde die App privat entwickelt, deshalb beginnt die Historie mit der ersten öffentlichen Version.
 
-**Die App selbst enthält keine KI.** Sie wertet nicht aus, was auf deinen Bildern zu sehen ist. Sitzungen beruhen allein auf dem Zeitpunkt der Screenshots, und die App-Namen stammen aus den Dateinamen. Auch die Zeitreise vergleicht nur diese Namen.
+**Außer der abschaltbaren Texterkennung enthält die App keine KI.** Für die Suche liest die quelloffene Texterkennung Tesseract mit einem kleinen neuronalen Netz den Text auf deinen Screenshots, ganz auf deinem Handy. Schaltest du sie ab, wird aller erkannte Text gelöscht. Sitzungen beruhen allein auf dem Zeitpunkt der Screenshots, und die App-Namen stammen aus den Dateinamen. Auch die Zeitreise vergleicht nur diese Namen.
 
 ### Was geprüft ist und was nicht
 
@@ -186,7 +187,7 @@ Zum Vergleichen führst du `apksigner verify --print-certs` mit der APK aus. Das
 
 ## Entwicklung
 
-Geschrieben in Kotlin mit Jetpack Compose und Material 3. Verwendet werden nur Googles AndroidX-Bibliotheken und die Bibliotheken von Kotlin selbst. Alle Versionen stehen in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
+Geschrieben in Kotlin mit Jetpack Compose und Material 3. Neben Googles AndroidX-Bibliotheken und den Bibliotheken von Kotlin selbst wird nur die Texterkennung [Tesseract](https://github.com/tesseract-ocr/tesseract) verwendet, aus dem Quellcode gebaut über [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android). Alle Versionen stehen in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/de/code-dark.svg">
@@ -199,6 +200,8 @@ Geschrieben in Kotlin mit Jetpack Compose und Material 3. Verwendet werden nur G
 | `data/TimeTravel.kt` | Findet ähnliche Screenshots und Ordner, teilt die Zeit in Balken ein |
 | `data/Folder.kt` | Ordner und Regeln für neue Ordnernamen |
 | `data/MediaRepository.kt` | Einziger Zugang zur Mediendatenbank von Android |
+| `data/TextSearch.kt`, `data/TextIndex.kt` | Vereinfacht erkannten Text, findet Treffer trotz kleiner Lesefehler und speichert den Text |
+| `ocr/` | Texterkennung mit Tesseract im Hintergrund |
 | `data/SettingsRepository.kt` | Aussehen und Sitzungspause; die Sprache speichert Android |
 | `MainViewModel.kt` | Laden, Verschieben, Rückgängig |
 | `ui/` | Oberfläche mit Compose |
@@ -210,6 +213,8 @@ Geschrieben in Kotlin mit Jetpack Compose und Material 3. Verwendet werden nur G
 ```
 ./gradlew testDebugUnitTest assembleDebug
 ```
+
+Tesseract liegt als Git-Submodul in `third_party/`. Klone mit `git clone --recurse-submodules` oder führe danach `git submodule update --init` aus. Zum Bauen braucht es das Android NDK.
 
 <details>
 <summary><b>Signierte Releases bauen</b></summary>

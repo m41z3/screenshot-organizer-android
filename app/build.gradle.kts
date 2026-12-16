@@ -17,6 +17,9 @@ android {
         version = release(37) { minorApiLevel = 2 }
     }
 
+    // Dieselbe NDK-Version wie im Modul tesseract, damit die C++-Bibliotheken ohne Debug-Symbole in die APK kommen.
+    ndkVersion = "30.0.16248370"
+
     defaultConfig {
         applicationId = "io.github.m41z3.screenshotorganizer"
         minSdk = 30
@@ -64,6 +67,9 @@ android {
 
     buildFeatures { compose = true }
 
+    // Komprimierte C++-Bibliotheken halten die APK klein. Android entpackt sie bei der Installation.
+    packaging { jniLibs { useLegacyPackaging = true } }
+
     testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
@@ -75,6 +81,8 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.core.ktx)
+    implementation(libs.work.runtime)
+    implementation(project(":tesseract"))
 
     debugImplementation(libs.compose.ui.test.manifest)
     testImplementation(platform(libs.compose.bom))

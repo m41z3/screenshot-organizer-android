@@ -92,7 +92,7 @@
     <string name="licenses_text">Lisensi GPL dan pustaka yang digunakan</string>
     <string name="session_gap">Jeda antarsesi</string>
     <string name="origin">Cara aplikasi ini dibuat</string>
-    <string name="origin_text">Dikembangkan oleh m41z3 dengan bantuan AI (Claude Opus 5.5). Aplikasi ini sendiri tidak berisi AI dan tidak menganalisis isi gambar Anda.</string>
+    <string name="origin_text">Dikembangkan oleh m41z3 dengan bantuan AI (Claude Opus 5.5). Hanya pengenalan teks opsional (Tesseract) yang membaca isi gambar Anda, dan itu berjalan sepenuhnya di ponsel Anda.</string>
     <string name="folder_similar">Tangkapan layar serupa ada di sini</string>
     <string name="travel_older">Pergi ke masa lalu</string>
     <string name="travel_newer">Pergi ke arah hari ini</string>
@@ -108,4 +108,17 @@
     <string name="trail_folder">Di “%s”</string>
     <string name="trail_empty">Tidak ada gambar dari perjalanan Anda yang cocok dengan filter ini.</string>
     <string name="trail_visit">Pergi ke sana</string>
+    <string name="section_search">Pencarian</string>
+    <string name="text_recognition">Kenali teks di screenshot</string>
+    <string name="text_recognition_text">Membaca teks di ponsel Anda agar dapat dicari. Tidak ada yang keluar dari ponsel Anda. Menonaktifkannya menghapus semua teks yang dikenali.</string>
+    <string name="text_recognition_unsupported">Tidak tersedia di ponsel ini.</string>
+    <string name="search">Cari</string>
+    <string name="search_hint">Cari teks di screenshot</string>
+    <string name="search_clear">Hapus pencarian</string>
+    <string name="search_start">Ketik kata yang Anda ingat dari sebuah screenshot.</string>
+    <string name="search_none">Tidak ada screenshot yang berisi teks ini.</string>
+    <string name="search_progress">Teks dibaca dari %1$s dari %2$s screenshot. Hasil makin lengkap seiring pembacaan berlanjut.</string>
+    <plurals name="search_results">
+        <item quantity="other">%d screenshot ditemukan</item>
+    </plurals>
 </resources>

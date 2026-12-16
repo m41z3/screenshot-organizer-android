@@ -31,6 +31,16 @@
             </intent-filter>
         </activity>
 
+        <!-- WorkManager startet nicht schon beim App-Start, sondern erst für die Texterkennung. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                tools:node="remove" />
+        </provider>
+
         <!-- Merkt sich die gewählte Sprache vor Android 13, danach übernimmt das Android. -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

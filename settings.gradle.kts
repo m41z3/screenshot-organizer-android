@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "ScreenshotOrganizer"
-include(":app")
+include(":app", ":tesseract")

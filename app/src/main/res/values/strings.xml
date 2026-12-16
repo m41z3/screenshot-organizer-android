@@ -98,7 +98,7 @@
     <string name="licenses_text">GPL license and the libraries used</string>
     <string name="session_gap">Break between sessions</string>
     <string name="origin">How this app was made</string>
-    <string name="origin_text">Developed by m41z3 with the help of AI (Claude Opus 5.5). The app itself contains no AI and does not analyze what your images show.</string>
+    <string name="origin_text">Developed by m41z3 with the help of AI (Claude Opus 5.5). Only the optional text recognition (Tesseract) reads what your images show, and it runs entirely on your phone.</string>
     <string name="folder_similar">Similar screenshots are here</string>
     <string name="travel_older">Travel to the past</string>
     <string name="travel_newer">Travel towards today</string>
@@ -114,4 +114,18 @@
     <string name="trail_folder">In “%s”</string>
     <string name="trail_empty">No image from your journey matches this filter.</string>
     <string name="trail_visit">Travel there</string>
+    <string name="section_search">Search</string>
+    <string name="text_recognition">Recognize text in screenshots</string>
+    <string name="text_recognition_text">Reads text on your phone so you can search for it. Nothing leaves your phone. Turning this off deletes all recognized text.</string>
+    <string name="text_recognition_unsupported">Not available on this phone.</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Search text in screenshots</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_start">Type a word you remember from a screenshot.</string>
+    <string name="search_none">No screenshot contains this text.</string>
+    <string name="search_progress">Text read from %1$s of %2$s screenshots. Results become more complete as reading continues.</string>
+    <plurals name="search_results">
+        <item quantity="one">%d screenshot found</item>
+        <item quantity="other">%d screenshots found</item>
+    </plurals>
 </resources>

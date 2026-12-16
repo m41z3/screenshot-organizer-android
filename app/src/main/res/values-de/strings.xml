@@ -96,7 +96,7 @@
     <string name="licenses_text">GPL-Lizenz und verwendete Bibliotheken</string>
     <string name="session_gap">Pause zwischen Sitzungen</string>
     <string name="origin">Wie diese App entstanden ist</string>
-    <string name="origin_text">Von m41z3 mit Hilfe von KI (Claude Opus 5.5) entwickelt. Die App selbst enthält keine KI und wertet den Inhalt deiner Bilder nicht aus.</string>
+    <string name="origin_text">Von m41z3 mit Hilfe von KI (Claude Opus 5.5) entwickelt. Nur die abschaltbare Texterkennung (Tesseract) liest, was auf deinen Bildern steht, und sie läuft ganz auf deinem Handy.</string>
     <string name="folder_similar">Ähnliche liegen hier</string>
     <string name="travel_older">In die Vergangenheit reisen</string>
     <string name="travel_newer">Richtung heute reisen</string>
@@ -112,4 +112,18 @@
     <string name="trail_folder">In „%s“</string>
     <string name="trail_empty">Kein Bild deiner Reise passt zu diesem Filter.</string>
     <string name="trail_visit">Dorthin reisen</string>
+    <string name="section_search">Suche</string>
+    <string name="text_recognition">Text in Screenshots erkennen</string>
+    <string name="text_recognition_text">Liest Text auf deinem Handy, damit du danach suchen kannst. Nichts verlässt dein Handy. Ausschalten löscht allen erkannten Text.</string>
+    <string name="text_recognition_unsupported">Auf diesem Handy nicht verfügbar.</string>
+    <string name="search">Suchen</string>
+    <string name="search_hint">Text in Screenshots suchen</string>
+    <string name="search_clear">Suche löschen</string>
+    <string name="search_start">Tippe ein Wort ein, an das du dich aus einem Screenshot erinnerst.</string>
+    <string name="search_none">Kein Screenshot enthält diesen Text.</string>
+    <string name="search_progress">Text aus %1$s von %2$s Screenshots gelesen. Die Ergebnisse werden vollständiger, je mehr gelesen ist.</string>
+    <plurals name="search_results">
+        <item quantity="one">%d Screenshot gefunden</item>
+        <item quantity="other">%d Screenshots gefunden</item>
+    </plurals>
 </resources>

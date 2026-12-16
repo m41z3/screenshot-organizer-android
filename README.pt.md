@@ -114,15 +114,16 @@ Duas capturas são consideradas semelhantes quando vêm <b>do mesmo app</b>. O n
 
 <table>
   <tr>
-    <td width="36%" align="center" rowspan="7"><img src="docs/pt/settings.png" width="250" alt="Aparência"></td>
+    <td width="36%" align="center" rowspan="8"><img src="docs/pt/settings.png" width="250" alt="Aparência"></td>
     <td><b>Organização</b><br>Sessões com miniaturas, horário e apps. Mova sessões inteiras ou imagens avulsas para pastas em <code>DCIM</code> e <code>Pictures</code>, com opção de desfazer. Pastas que já têm capturas semelhantes são sugeridas primeiro.</td>
   </tr>
   <tr><td><b>Viagem no tempo</b><br>Capturas semelhantes de todas as sessões e um gráfico de barras ao longo do tempo. Deslize, toque ou arraste para viajar.</td></tr>
   <tr><td><b>Diário de viagem</b><br>Sua rota pelo tempo, desenhada como um fio vermelho. Revise as imagens visitadas, desmarque algumas, filtre por período ou app e mova muitas de uma vez.</td></tr>
+  <tr><td><b>Pesquisa</b><br>Toque na lupa para encontrar capturas pelo texto que contêm. O reconhecimento de texto funciona inteiramente no seu celular, lê os doze idiomas e pode ser desativado a qualquer momento.</td></tr>
   <tr><td><b>Aparência</b><br>Tema claro e escuro, cores do papel de parede (a partir do Android 12) ou quatro cores fixas, três tamanhos de miniatura.</td></tr>
   <tr><td><b>Acessibilidade</b><br>Tema de alto contraste, adaptação a fontes grandes (testada em 200%), descrições claras para leitores de tela. O efeito de túnel é desligado se as animações estiverem desativadas no Android.</td></tr>
   <tr><td><b>Idiomas</b><br>Doze idiomas, que podem ser escolhidos no app.</td></tr>
-  <tr><td><b>Pouca manutenção</b><br>Sem conta, sem banco de dados, sem serviço em segundo plano. O app sempre mostra o que está no seu celular.</td></tr>
+  <tr><td><b>Pouca manutenção</b><br>Sem conta, sem internet, sem anúncios. O app sempre mostra o que está no seu celular. Só o reconhecimento de texto lê capturas novas em segundo plano e guarda o texto delas em um arquivo dentro do app.</td></tr>
 </table>
 
 ## Instalação
@@ -157,7 +158,7 @@ Escolhi a Licença Pública Geral GNU (GPL) para que essa boa vontade não seja 
 
 Este app foi desenvolvido com IA. As ideias (sessões, viagem no tempo e diário de viagem), as decisões e os testes em um celular real são meus. A maior parte do código, dos testes automáticos, das traduções, das ilustrações e desta documentação foi escrita pelo <b>Claude Opus 5.5</b> (`claude-opus-5-5`), um modelo de IA da Anthropic, seguindo minhas instruções. Os commits citam o modelo como coautor (`Co-Authored-By: Claude Opus 5.5`). O app foi desenvolvido de forma privada antes da publicação, por isso o histórico começa com a primeira versão pública.
 
-<b>O app em si não contém IA.</b> Ele não analisa o que suas imagens mostram. As sessões se baseiam apenas no horário das capturas, e os nomes dos apps vêm dos nomes de arquivo. A viagem no tempo também compara só esses nomes.
+**Além do reconhecimento de texto opcional, o app não contém IA.** Para a pesquisa, o mecanismo de código aberto Tesseract lê o texto das suas capturas com uma pequena rede neural, inteiramente no seu celular. Desativá-lo apaga todo o texto reconhecido. As sessões se baseiam só no horário de cada captura, e os nomes dos apps vêm dos nomes dos arquivos. A viagem no tempo compara apenas esses nomes.
 
 ### O que foi verificado e o que não foi
 

@@ -104,7 +104,7 @@
     <string name="licenses_text">Лицензия GPL и используемые библиотеки</string>
     <string name="session_gap">Перерыв между сеансами</string>
     <string name="origin">Как создано это приложение</string>
-    <string name="origin_text">Разработано m41z3 с помощью ИИ (Claude Opus 5.5). Само приложение не содержит ИИ и не анализирует содержимое изображений.</string>
+    <string name="origin_text">Разработано m41z3 с помощью ИИ (Claude Opus 5.5). Только отключаемое распознавание текста (Tesseract) читает содержимое изображений, и оно работает полностью на телефоне.</string>
     <string name="folder_similar">Здесь похожие скриншоты</string>
     <string name="travel_older">В прошлое</string>
     <string name="travel_newer">Ближе к сегодняшнему дню</string>
@@ -120,4 +120,20 @@
     <string name="trail_folder">В папке «%s»</string>
     <string name="trail_empty">Нет изображений, подходящих под фильтр.</string>
     <string name="trail_visit">Перейти туда</string>
+    <string name="section_search">Поиск</string>
+    <string name="text_recognition">Распознавать текст на скриншотах</string>
+    <string name="text_recognition_text">Читает текст на телефоне, чтобы по нему можно было искать. Ничего не покидает телефон. При отключении весь распознанный текст удаляется.</string>
+    <string name="text_recognition_unsupported">Недоступно на этом телефоне.</string>
+    <string name="search">Поиск</string>
+    <string name="search_hint">Искать текст на скриншотах</string>
+    <string name="search_clear">Очистить поиск</string>
+    <string name="search_start">Введите слово, которое помните со скриншота.</string>
+    <string name="search_none">Ни один скриншот не содержит этот текст.</string>
+    <string name="search_progress">Текст прочитан на %1$s из %2$s скриншотов. Результаты станут полнее по мере чтения.</string>
+    <plurals name="search_results">
+        <item quantity="one">Найден %d скриншот</item>
+        <item quantity="few">Найдено %d скриншота</item>
+        <item quantity="many">Найдено %d скриншотов</item>
+        <item quantity="other">Найдено %d скриншота</item>
+    </plurals>
 </resources>

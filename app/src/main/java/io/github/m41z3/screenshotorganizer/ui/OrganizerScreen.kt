@@ -57,7 +57,10 @@ fun OrganizerScreen(viewModel: MainViewModel, settings: Settings, onSettingsChan
         Page.Main -> MainPage(viewModel, settings, onSettingsChange, listState) { page = Page.Settings }
         Page.Settings -> {
             BackHandler { page = Page.Main }
-            SettingsScreen(settings, onSettingsChange, { page = Page.Licenses }, { page = Page.Main })
+            SettingsScreen(
+                settings, onSettingsChange, { page = Page.Licenses }, { page = Page.Main },
+                textRecognitionSupported = viewModel.textRecognition.supported,
+            )
         }
         Page.Licenses -> {
             BackHandler { page = Page.Settings }
@@ -106,6 +109,9 @@ private fun MainPage(
     val selection = rememberSaveable(saver = Selection.Saver) { Selection() }
     val byId = remember(state.all) { state.all.associateBy { it.id } }
     var toMove by remember { mutableStateOf<List<Screenshot>>(emptyList()) }
+    // Null, solange die Suche geschlossen ist.
+    var searchQuery by rememberSaveable { mutableStateOf<String?>(null) }
+    val canSearch = settings.textRecognition && viewModel.textRecognition.supported
     val openSession = openSessionId?.let { id ->
         state.sessions.find { it.id == id }
             ?: state.sessions.maxByOrNull { session -> session.screenshots.count { it.id in openIds } }
@@ -144,6 +150,17 @@ private fun MainPage(
                     onBack = { travel = null },
                 )
             }
+        } else if (searchQuery != null && canSearch) {
+            BackHandler { searchQuery = null }
+            SearchScreen(
+                query = searchQuery.orEmpty(),
+                onQueryChange = { searchQuery = it },
+                all = state.all,
+                recognition = viewModel.textRecognition,
+                previewSize = settings.previewSize,
+                onOpen = { travel = Travel(it.id) },
+                onBack = { searchQuery = null },
+            )
         } else if (openSession == null) {
             SessionsScreen(
                 state = state,
@@ -159,6 +176,7 @@ private fun MainPage(
                 onMove = { toMove = it.screenshots },
                 onRetry = viewModel::refresh,
                 onDismissHint = viewModel::dismissManageMediaHint,
+                onSearch = if (canSearch) ({ searchQuery = "" }) else null,
             )
         } else {
             BackHandler { openSessionId = null }

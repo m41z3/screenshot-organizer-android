@@ -100,7 +100,7 @@
     <string name="licenses_text">Licence GPL et bibliothèques utilisées</string>
     <string name="session_gap">Pause entre les sessions</string>
     <string name="origin">Comment cette application a été créée</string>
-    <string name="origin_text">Développée par m41z3 avec l’aide d’une IA (Claude Opus 5.5). L’application elle-même ne contient pas d’IA et n’analyse pas le contenu de vos images.</string>
+    <string name="origin_text">Développée par m41z3 avec l’aide d’une IA (Claude Opus 5.5). Seule la reconnaissance de texte facultative (Tesseract) lit le contenu de vos images, et elle fonctionne entièrement sur votre téléphone.</string>
     <string name="folder_similar">Captures similaires ici</string>
     <string name="travel_older">Voyager vers le passé</string>
     <string name="travel_newer">Voyager vers aujourd’hui</string>
@@ -116,4 +116,19 @@
     <string name="trail_folder">Dans « %s »</string>
     <string name="trail_empty">Aucune image de votre voyage ne correspond à ce filtre.</string>
     <string name="trail_visit">Y aller</string>
+    <string name="section_search">Recherche</string>
+    <string name="text_recognition">Reconnaître le texte des captures</string>
+    <string name="text_recognition_text">Lit le texte sur votre téléphone pour que vous puissiez le rechercher. Rien ne quitte votre téléphone. La désactivation supprime tout le texte reconnu.</string>
+    <string name="text_recognition_unsupported">Non disponible sur ce téléphone.</string>
+    <string name="search">Rechercher</string>
+    <string name="search_hint">Rechercher du texte dans les captures</string>
+    <string name="search_clear">Effacer la recherche</string>
+    <string name="search_start">Saisissez un mot dont vous vous souvenez dans une capture d’écran.</string>
+    <string name="search_none">Aucune capture d’écran ne contient ce texte.</string>
+    <string name="search_progress">Texte lu dans %1$s captures d’écran sur %2$s. Les résultats se complètent au fil de la lecture.</string>
+    <plurals name="search_results">
+        <item quantity="one">%d capture d’écran trouvée</item>
+        <item quantity="many">%d captures d’écran trouvées</item>
+        <item quantity="other">%d captures d’écran trouvées</item>
+    </plurals>
 </resources>

@@ -96,7 +96,7 @@
     <string name="licenses_text">GPL লাইসেন্স ও ব্যবহৃত লাইব্রেরি</string>
     <string name="session_gap">সেশনের মাঝের বিরতি</string>
     <string name="origin">এই অ্যাপ যেভাবে তৈরি</string>
-    <string name="origin_text">m41z3 এআই-এর (Claude Opus 5.5) সাহায্যে তৈরি করেছেন। অ্যাপটিতে নিজে কোনো এআই নেই এবং আপনার ছবিতে কী আছে তা এটি বিশ্লেষণ করে না।</string>
+    <string name="origin_text">m41z3 এআই-এর (Claude Opus 5.5) সাহায্যে তৈরি করেছেন। শুধু ঐচ্ছিক লেখা চেনার সুবিধা (Tesseract) আপনার ছবিতে কী আছে তা পড়ে, এবং এটি পুরোপুরি আপনার ফোনেই চলে।</string>
     <string name="folder_similar">একই ধরনের স্ক্রিনশট এখানে আছে</string>
     <string name="travel_older">অতীতে যান</string>
     <string name="travel_newer">আজকের দিকে যান</string>
@@ -112,4 +112,18 @@
     <string name="trail_folder">“%s”-এ</string>
     <string name="trail_empty">আপনার ভ্রমণের কোনো ছবি এই ফিল্টারের সঙ্গে মেলে না।</string>
     <string name="trail_visit">সেখানে যান</string>
+    <string name="section_search">খোঁজা</string>
+    <string name="text_recognition">স্ক্রিনশটে লেখা চিনুন</string>
+    <string name="text_recognition_text">আপনার ফোনেই লেখা পড়ে, যাতে আপনি তা খুঁজতে পারেন। আপনার ফোন থেকে কিছুই বাইরে যায় না। বন্ধ করলে চেনা সব লেখা মুছে যায়।</string>
+    <string name="text_recognition_unsupported">এই ফোনে পাওয়া যায় না।</string>
+    <string name="search">খুঁজুন</string>
+    <string name="search_hint">স্ক্রিনশটে লেখা খুঁজুন</string>
+    <string name="search_clear">খোঁজা মুছুন</string>
+    <string name="search_start">কোনো স্ক্রিনশট থেকে মনে থাকা একটি শব্দ লিখুন।</string>
+    <string name="search_none">কোনো স্ক্রিনশটে এই লেখা নেই।</string>
+    <string name="search_progress">%2$sটির মধ্যে %1$sটি স্ক্রিনশটের লেখা পড়া হয়েছে। যত বেশি পড়া হবে, ফলাফল তত সম্পূর্ণ হবে।</string>
+    <plurals name="search_results">
+        <item quantity="one">%dটি স্ক্রিনশট পাওয়া গেছে</item>
+        <item quantity="other">%dটি স্ক্রিনশট পাওয়া গেছে</item>
+    </plurals>
 </resources>

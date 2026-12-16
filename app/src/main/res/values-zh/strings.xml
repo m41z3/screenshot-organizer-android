@@ -92,7 +92,7 @@
     <string name="licenses_text">GPL 许可证及所用的库</string>
     <string name="session_gap">时段之间的间隔</string>
     <string name="origin">本应用的开发方式</string>
-    <string name="origin_text">由 m41z3 借助人工智能（Claude Opus 5.5）开发。应用本身不包含人工智能，也不会分析图片内容。</string>
+    <string name="origin_text">由 m41z3 借助人工智能（Claude Opus 5.5）开发。只有可关闭的文字识别（Tesseract）会读取图片中的内容，且完全在你的手机上运行。</string>
     <string name="folder_similar">相似截图所在位置</string>
     <string name="travel_older">前往过去</string>
     <string name="travel_newer">前往现在</string>
@@ -108,4 +108,17 @@
     <string name="trail_folder">位于“%s”</string>
     <string name="trail_empty">旅程中没有符合筛选条件的图片。</string>
     <string name="trail_visit">前往该处</string>
+    <string name="section_search">搜索</string>
+    <string name="text_recognition">识别截图中的文字</string>
+    <string name="text_recognition_text">在手机上读取文字，方便你搜索。任何内容都不会离开你的手机。关闭后会删除所有已识别的文字。</string>
+    <string name="text_recognition_unsupported">此手机不支持。</string>
+    <string name="search">搜索</string>
+    <string name="search_hint">搜索截图中的文字</string>
+    <string name="search_clear">清除搜索</string>
+    <string name="search_start">输入你记得的截图中的词语。</string>
+    <string name="search_none">没有截图包含此文字。</string>
+    <string name="search_progress">已读取 %2$s 张截图中 %1$s 张的文字。读取越多，结果越完整。</string>
+    <plurals name="search_results">
+        <item quantity="other">找到 %d 张截图</item>
+    </plurals>
 </resources>

@@ -115,15 +115,16 @@ Deux captures sont considérées comme similaires si elles proviennent de **la m
 
 <table>
   <tr>
-    <td width="36%" align="center" rowspan="7"><img src="docs/fr/settings.png" width="250" alt="Paramètres avec le thème sombre"></td>
+    <td width="36%" align="center" rowspan="8"><img src="docs/fr/settings.png" width="250" alt="Paramètres avec le thème sombre"></td>
     <td><b>Tri</b><br>Des sessions avec aperçus, heure et applications. Déplacez des sessions entières ou des images isolées vers des dossiers de <code>DCIM</code> et <code>Pictures</code>, avec annulation possible. Les dossiers contenant déjà des captures similaires sont proposés en premier.</td>
   </tr>
   <tr><td><b>Voyage dans le temps</b><br>Des captures similaires de toutes les sessions et un histogramme dans le temps. Balayez, touchez ou faites glisser pour voyager.</td></tr>
   <tr><td><b>Journal de voyage</b><br>Votre itinéraire dans le temps, dessiné comme un fil rouge. Passez en revue les images visitées, désélectionnez-en, filtrez par période ou application et déplacez-en beaucoup à la fois.</td></tr>
+  <tr><td><b>Recherche</b><br>Touchez la loupe pour trouver des captures grâce au texte qu’elles contiennent. La reconnaissance de texte fonctionne entièrement sur votre téléphone, lit les douze langues et peut être désactivée à tout moment.</td></tr>
   <tr><td><b>Apparence</b><br>Thème clair et sombre, couleurs du fond d’écran (à partir d’Android 12) ou quatre couleurs fixes, trois tailles d’aperçu.</td></tr>
   <tr><td><b>Accessibilité</b><br>Thème à contraste élevé, adaptation aux grandes polices (testée à 200 %), descriptions distinctes pour les lecteurs d’écran. L’effet de tunnel disparaît si les animations sont désactivées dans Android.</td></tr>
   <tr><td><b>Langues</b><br>Douze langues, au choix dans l’application : français, allemand, anglais, arabe, bengali, chinois simplifié, espagnol, hindi, indonésien, ourdou, portugais et russe.</td></tr>
-  <tr><td><b>Peu d’entretien</b><br>Pas de compte, pas de base de données, pas de service en arrière-plan. L’application montre toujours ce qui se trouve sur votre téléphone.</td></tr>
+  <tr><td><b>Peu d’entretien</b><br>Pas de compte, pas d’internet, pas de publicité. L’application montre toujours ce qui se trouve sur votre téléphone. Seule la reconnaissance de texte lit les nouvelles captures en arrière-plan et garde leur texte dans un fichier interne à l’application.</td></tr>
 </table>
 
 ## Installation
@@ -158,7 +159,7 @@ J’ai choisi la licence publique générale GNU (GPL) pour que cette bonne volo
 
 Cette application a été développée avec une IA. Les idées (sessions, voyage dans le temps et journal de voyage), les décisions et les essais sur un vrai téléphone sont de moi. La majeure partie du code, des tests, des traductions, des illustrations et de cette documentation a été écrite par **Claude Opus 5.5** (`claude-opus-5-5`), un modèle d’IA d’Anthropic, selon mes instructions. Les commits citent le modèle comme coauteur (`Co-Authored-By: Claude Opus 5.5`). L’application a été développée en privé avant sa publication : l’historique commence donc avec la première version publique.
 
-**L’application elle-même ne contient pas d’IA.** Elle n’analyse pas ce que montrent vos images. Les sessions reposent uniquement sur l’heure des captures, et les noms d’applications viennent des noms de fichiers. Le voyage dans le temps ne compare lui aussi que ces noms.
+**À part la reconnaissance de texte facultative, l’application ne contient pas d’IA.** Pour la recherche, le moteur libre Tesseract lit le texte de vos captures avec un petit réseau de neurones, entièrement sur votre téléphone. La désactiver supprime tout le texte reconnu. Les sessions reposent uniquement sur l’heure des captures, et les noms d’applications proviennent des noms de fichiers. Le voyage dans le temps ne compare que ces noms.
 
 ### Ce qui a été vérifié, et ce qui ne l’a pas été
 
@@ -186,7 +187,7 @@ Pour la comparer, exécutez `apksigner verify --print-certs` sur l’APK. L’ou
 
 ## Développement
 
-Écrite en Kotlin avec Jetpack Compose et Material 3. Seules les bibliothèques AndroidX de Google et celles de Kotlin sont utilisées. Toutes les versions figurent dans [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
+Écrite en Kotlin avec Jetpack Compose et Material 3. En plus des bibliothèques AndroidX de Google et de celles de Kotlin, seule la reconnaissance de texte [Tesseract](https://github.com/tesseract-ocr/tesseract) est utilisée, compilée depuis les sources via [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android). Toutes les versions figurent dans [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/fr/code-dark.svg">
@@ -199,6 +200,8 @@ Pour la comparer, exécutez `apksigner verify --print-certs` sur l’APK. L’ou
 | `data/TimeTravel.kt` | Trouve les captures et dossiers similaires, découpe le temps en barres |
 | `data/Folder.kt` | Dossiers et règles pour les nouveaux noms |
 | `data/MediaRepository.kt` | Seul accès à la médiathèque d’Android |
+| `data/TextSearch.kt`, `data/TextIndex.kt` | Simplifie le texte reconnu, trouve les résultats malgré de petites erreurs de lecture et enregistre le texte |
+| `ocr/` | Reconnaissance de texte avec Tesseract en arrière-plan |
 | `data/SettingsRepository.kt` | Apparence et durée de pause ; Android enregistre la langue |
 | `MainViewModel.kt` | Chargement, déplacement, annulation |
 | `ui/` | Interface Compose |
@@ -210,6 +213,8 @@ Ouvrez le projet dans Android Studio ou exécutez :
 ```
 ./gradlew testDebugUnitTest assembleDebug
 ```
+
+Tesseract est inclus comme sous-module Git dans `third_party/`. Clonez avec `git clone --recurse-submodules`, ou exécutez ensuite `git submodule update --init`. La compilation nécessite le NDK Android.
 
 <details>
 <summary><b>Versions signées</b></summary>

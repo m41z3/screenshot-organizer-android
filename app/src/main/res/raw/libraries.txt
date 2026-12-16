@@ -12,5 +12,14 @@ Copyright The Guava Authors
 JSpecify:
 Copyright The JSpecify Authors
 
-Material Icons (arrows, check mark, close, add, full screen, return, settings):
+Tesseract OCR:
+Copyright The Tesseract OCR authors
+
+Tesseract4Android:
+Copyright Adaptech s.r.o., Robert Pösel
+
+Tesseract language models (tessdata_fast):
+Copyright The Tesseract OCR authors
+
+Material Icons (arrows, check mark, close, add, full screen, return, search, settings):
 Copyright Google LLC

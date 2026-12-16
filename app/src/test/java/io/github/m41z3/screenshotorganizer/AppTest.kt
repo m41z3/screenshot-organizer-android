@@ -57,7 +57,11 @@ import io.github.m41z3.screenshotorganizer.data.Settings
 import io.github.m41z3.screenshotorganizer.data.SettingsRepository
 import io.github.m41z3.screenshotorganizer.data.ThemeColor
 import io.github.m41z3.screenshotorganizer.data.ThemeMode
+import io.github.m41z3.screenshotorganizer.data.normalizeForSearch
 import io.github.m41z3.screenshotorganizer.data.sorted
+import io.github.m41z3.screenshotorganizer.ocr.TextEngine
+import io.github.m41z3.screenshotorganizer.ocr.TextReader
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -234,6 +238,70 @@ class AppTest {
         compose.onNodeWithContentDescription("Zurück").performClick()
         compose.onNodeWithText("20 Bilder in 4 Sitzungen").assertIsDisplayed()
         save("9_kontrast_dunkel")
+    }
+
+    /** Tut so, als könne das Gerät Text erkennen, und legt schon erkannten Text an. */
+    private fun fakeRecognition(available: Boolean, texts: Map<Long, String> = emptyMap()) {
+        app.textRecognition.engine = object : TextEngine {
+            override val available = available
+            override fun open(languages: List<String>): TextReader? = null
+        }
+        runBlocking {
+            app.textRecognition.index.open("deu+eng")
+            app.textRecognition.index.add(texts.mapValues { normalizeForSearch(it.value) }) { true }
+        }
+    }
+
+    @Test
+    fun `Lupe sucht Text in Screenshots`() {
+        fakeRecognition(true, mapOf(19L to "Bahnticket München", 4L to "Ticket kaufen", 5L to "Rezept"))
+        start()
+        save("15_lupe")
+        compose.onNodeWithContentDescription("Suchen").performClick()
+        compose.onNodeWithText("Text aus 3 von 20 Screenshots gelesen", substring = true).assertIsDisplayed()
+        compose.onNode(hasSetTextAction()).performTextInput("tiket")
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("2 Screenshots gefunden").fetchSemanticsNodes().isNotEmpty() }
+        save("16_suche")
+        compose.onNode(hasSetTextAction()).performTextInput(" münchen")
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("1 Screenshot gefunden").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Heute", substring = true).performClick()
+        compose.onNodeWithText("2 von 3").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("1 Screenshot gefunden").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        compose.onNodeWithText("20 Bilder in 4 Sitzungen").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Abschalten versteckt die Lupe und loescht den Text`() {
+        fakeRecognition(true, mapOf(19L to "Bahnticket"))
+        openSettings()
+        compose.onNodeWithText("Text in Screenshots erkennen").performScrollTo().assertIsOn().performClick()
+        compose.waitUntil(5_000) { app.textRecognition.index.texts.value.isEmpty() }
+        assertEquals(false, SettingsRepository(app).settings.value.textRecognition)
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        compose.onNodeWithText("20 Bilder in 4 Sitzungen").assertIsDisplayed()
+        compose.onAllNodesWithContentDescription("Suchen").assertCountEquals(0)
+    }
+
+    @Test
+    fun `ohne Texterkennung keine Lupe und gesperrter Schalter`() {
+        fakeRecognition(false)
+        openSettings()
+        compose.onAllNodesWithContentDescription("Suchen").assertCountEquals(0)
+        compose.onNodeWithText("Auf diesem Handy nicht verfügbar.").performScrollTo().assertIsDisplayed()
+        compose.onNode(hasText("Text in Screenshots erkennen", substring = true)).assertIsNotEnabled().assertIsOff()
+        save("17_ohne_texterkennung")
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        compose.onAllNodesWithContentDescription("Suchen").assertCountEquals(0)
+    }
+
+    @Test
+    fun `Lizenzen nennen Tesseract`() {
+        openSettings()
+        compose.onNodeWithText("Lizenzen", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Tesseract OCR:", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Leptonica, libpng, libjpeg").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -568,7 +636,7 @@ class AppTest {
 
     private val saved = SavedStateHandle()
 
-    private fun viewModel() = MainViewModel(app.repository, app.settings, saved).also {
+    private fun viewModel() = MainViewModel(app.repository, app.settings, saved, app.textRecognition).also {
         it.refresh()
         settle { !it.state.value.loading }
     }

@@ -30,6 +30,8 @@ data class Settings(
     val previewSize: PreviewSize = PreviewSize.Medium,
     val highContrast: Boolean = false,
     val sessionGapMinutes: Int = 30,
+    /** Text in Screenshots erkennen, damit die Suche funktioniert. Nur wirksam, wo das Gerät es kann. */
+    val textRecognition: Boolean = true,
 )
 
 /** Merkt sich Aussehen und Sitzungspause. Die Sprache verwaltet Android selbst. */
@@ -45,6 +47,7 @@ class SettingsRepository(context: Context) {
             putString(KEY_PREVIEW, settings.previewSize.name)
             putBoolean(KEY_CONTRAST, settings.highContrast)
             putInt(KEY_GAP, settings.sessionGapMinutes)
+            putBoolean(KEY_TEXT, settings.textRecognition)
         }
         _settings.value = settings
     }
@@ -63,6 +66,7 @@ class SettingsRepository(context: Context) {
             highContrast = preferences.getBoolean(KEY_CONTRAST, default.highContrast),
             sessionGapMinutes = preferences.getInt(KEY_GAP, default.sessionGapMinutes)
                 .takeIf { it in SESSION_GAPS } ?: default.sessionGapMinutes,
+            textRecognition = preferences.getBoolean(KEY_TEXT, default.textRecognition),
         )
     }
 
@@ -77,6 +81,7 @@ class SettingsRepository(context: Context) {
         const val KEY_PREVIEW = "preview_size"
         const val KEY_CONTRAST = "high_contrast"
         const val KEY_GAP = "session_gap_minutes"
+        const val KEY_TEXT = "text_recognition"
         const val KEY_TRAVEL_HINT = "travel_hint_seen"
     }
 }

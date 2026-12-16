@@ -96,7 +96,7 @@
     <string name="licenses_text">GPL लाइसेंस और उपयोग की गई लाइब्रेरी</string>
     <string name="session_gap">सत्रों के बीच का अंतराल</string>
     <string name="origin">यह ऐप कैसे बना</string>
-    <string name="origin_text">m41z3 ने AI (Claude Opus 5.5) की मदद से बनाया। ऐप में स्वयं कोई AI नहीं है और यह विश्लेषण नहीं करता कि आपके चित्रों में क्या है।</string>
+    <string name="origin_text">m41z3 ने AI (Claude Opus 5.5) की मदद से बनाया। केवल वैकल्पिक टेक्स्ट पहचान (Tesseract) आपके चित्रों की सामग्री पढ़ती है, और वह पूरी तरह आपके फ़ोन पर चलती है।</string>
     <string name="folder_similar">मिलते-जुलते स्क्रीनशॉट यहाँ हैं</string>
     <string name="travel_older">अतीत में जाएँ</string>
     <string name="travel_newer">आज की ओर जाएँ</string>
@@ -112,4 +112,18 @@
     <string name="trail_folder">“%s” में</string>
     <string name="trail_empty">आपकी यात्रा का कोई चित्र इस फ़िल्टर से मेल नहीं खाता।</string>
     <string name="trail_visit">वहाँ जाएँ</string>
+    <string name="section_search">खोज</string>
+    <string name="text_recognition">स्क्रीनशॉट में टेक्स्ट पहचानें</string>
+    <string name="text_recognition_text">आपके फ़ोन पर ही टेक्स्ट पढ़ता है ताकि आप उसे खोज सकें। आपके फ़ोन से कुछ बाहर नहीं जाता। बंद करने पर पहचाना गया सारा टेक्स्ट मिट जाता है।</string>
+    <string name="text_recognition_unsupported">इस फ़ोन पर उपलब्ध नहीं है।</string>
+    <string name="search">खोजें</string>
+    <string name="search_hint">स्क्रीनशॉट में टेक्स्ट खोजें</string>
+    <string name="search_clear">खोज साफ़ करें</string>
+    <string name="search_start">किसी स्क्रीनशॉट से याद कोई शब्द लिखें।</string>
+    <string name="search_none">किसी स्क्रीनशॉट में यह टेक्स्ट नहीं है।</string>
+    <string name="search_progress">%2$s में से %1$s स्क्रीनशॉट का टेक्स्ट पढ़ा गया। जितना ज़्यादा पढ़ा जाएगा, नतीजे उतने पूरे होंगे।</string>
+    <plurals name="search_results">
+        <item quantity="one">%d स्क्रीनशॉट मिला</item>
+        <item quantity="other">%d स्क्रीनशॉट मिले</item>
+    </plurals>
 </resources>

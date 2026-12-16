@@ -1,0 +1,164 @@
+// SPDX-FileCopyrightText: 2026 m41z3
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.m41z3.screenshotorganizer.ocr
+
+import android.content.ContentResolver
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.BitmapRegionDecoder
+import android.graphics.Rect
+import android.net.Uri
+import android.os.Build
+import android.util.Log
+import com.googlecode.tesseract.android.TessBaseAPI
+import java.io.File
+import java.io.IOException
+import java.io.InputStream
+
+/** Liest Text aus Bildern. Getrennt von Tesseract, damit Tests ohne die C++-Bibliothek auskommen. */
+interface TextEngine {
+    /** Ob die Erkennung auf diesem Gerät läuft. Ändert sich nicht, solange die App läuft. */
+    val available: Boolean
+
+    /** Ein Leser für die angegebenen Sprachen, oder null, wenn das nicht klappt. Nicht threadsicher. */
+    fun open(languages: List<String>): TextReader?
+}
+
+interface TextReader : AutoCloseable {
+    fun read(image: Uri): String?
+}
+
+/**
+ * Texterkennung mit Tesseract und den schnellen Sprachmodellen aus tessdata_fast. Beides läuft
+ * vollständig auf dem Gerät. Die Modelle liegen in der APK und werden bei Bedarf in den privaten
+ * Speicher kopiert, weil Tesseract sie als Datei braucht.
+ */
+class TesseractEngine(context: Context) : TextEngine {
+    private val app = context.applicationContext
+    private val resolver: ContentResolver = app.contentResolver
+    /** Ändern sich die Modelle in der APK, bekommt der Ordner einen neuen Namen. */
+    private val root = File(app.noBackupFilesDir, "tesseract/$MODELS")
+
+    override val available: Boolean by lazy {
+        try {
+            TessBaseAPI().recycle()
+            true
+        } catch (e: LinkageError) {
+            // Keine passende Bibliothek für diesen Prozessor oder Android verweigert das Laden.
+            Log.w(TAG, "Tesseract nicht verfügbar", e)
+            false
+        }
+    }
+
+    override fun open(languages: List<String>): TextReader? {
+        if (!available || !copyModels(languages)) return null
+        val api = TessBaseAPI()
+        if (!api.init(root.path, languages.joinToString("+"), TessBaseAPI.OEM_LSTM_ONLY)) {
+            api.recycle()
+            return null
+        }
+        api.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
+        return Reader(api)
+    }
+
+    @Synchronized
+    private fun copyModels(languages: List<String>): Boolean {
+        root.parentFile?.listFiles()?.filter { it.name != MODELS }?.forEach { it.deleteRecursively() }
+        val folder = File(root, "tessdata")
+        folder.mkdirs()
+        return languages.all { language ->
+            val target = File(folder, "$language.traineddata")
+            try {
+                if (!target.exists()) {
+                    val temporary = File(folder, "$language.tmp")
+                    app.assets.open("tessdata/$language.traineddata").use { input -> temporary.outputStream().use { input.copyTo(it) } }
+                    if (!temporary.renameTo(target)) throw IOException("Umbenennen fehlgeschlagen")
+                }
+                true
+            } catch (e: IOException) {
+                Log.w(TAG, "Sprachmodell $language fehlt", e)
+                false
+            }
+        }
+    }
+
+    private inner class Reader(private val api: TessBaseAPI) : TextReader {
+        override fun read(image: Uri): String? = try {
+            val decoder = resolver.openInputStream(image)?.use(::regionDecoder) ?: return null
+            try {
+                readSlices(decoder)
+            } finally {
+                decoder.recycle()
+            }
+        } catch (e: IOException) {
+            Log.w(TAG, "Bild nicht lesbar: $image", e)
+            null
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Erkennung fehlgeschlagen: $image", e)
+            null
+        } catch (e: OutOfMemoryError) {
+            Log.w(TAG, "Bild zu groß: $image", e)
+            null
+        }
+
+        /**
+         * Lange Screenshots werden in Streifen gelesen, die sich überlappen. So bleibt der Speicherbedarf
+         * klein und keine Zeile wird zerschnitten.
+         */
+        private fun readSlices(decoder: BitmapRegionDecoder): String {
+            val width = decoder.width
+            val height = decoder.height
+            val options = BitmapFactory.Options().apply {
+                inPreferredConfig = Bitmap.Config.ARGB_8888
+                // Tablets und Querformat: halbe Auflösung reicht, die Schrift bleibt groß genug.
+                inSampleSize = if (width >= 2400) 2 else 1
+            }
+            val texts = mutableListOf<String>()
+            var top = 0
+            while (top < height) {
+                val bottom = minOf(height, top + SLICE)
+                val slice = decoder.decodeRegion(Rect(0, top, width, bottom), options) ?: break
+                texts += recognize(slice)
+                if (bottom == height) break
+                top = bottom - OVERLAP
+            }
+            return texts.joinToString("\n")
+        }
+
+        private fun recognize(bitmap: Bitmap): String {
+            // Kleine Schrift erkennt Tesseract schlechter, deshalb werden schmale Bilder vergrößert.
+            val input = if (bitmap.width < MIN_WIDTH) {
+                Bitmap.createScaledBitmap(bitmap, bitmap.width * 2, bitmap.height * 2, true).also { bitmap.recycle() }
+            } else {
+                bitmap
+            }
+            return try {
+                api.setImage(input)
+                api.getUTF8Text().orEmpty()
+            } finally {
+                api.clear()
+                input.recycle()
+            }
+        }
+
+        override fun close() = api.recycle()
+    }
+
+    private companion object {
+        const val TAG = "TesseractEngine"
+        const val MODELS = "fast-4.1.0"
+        const val SLICE = 3000
+        const val OVERLAP = 200
+        const val MIN_WIDTH = 900
+
+        @Suppress("DEPRECATION")
+        fun regionDecoder(stream: InputStream): BitmapRegionDecoder =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                BitmapRegionDecoder.newInstance(stream)
+            } else {
+                BitmapRegionDecoder.newInstance(stream, false)
+            } ?: throw IOException("Format nicht unterstützt")
+    }
+}

@@ -115,15 +115,16 @@ Two screenshots count as similar if they come from the **same app**. The app rea
 
 <table>
   <tr>
-    <td width="36%" align="center" rowspan="7"><img src="docs/settings.png" width="250" alt="Settings in the dark theme"></td>
+    <td width="36%" align="center" rowspan="8"><img src="docs/settings.png" width="250" alt="Settings in the dark theme"></td>
     <td><b>Sorting</b><br>Sessions with thumbnails, time and apps. Move whole sessions or single images into folders in <code>DCIM</code> and <code>Pictures</code>, with undo. Folders that already contain similar screenshots are suggested first.</td>
   </tr>
   <tr><td><b>Time travel</b><br>Similar screenshots across all sessions and a bar chart over time. Swipe, tap or drag to travel.</td></tr>
   <tr><td><b>Travel log</b><br>Your route through time, drawn as a red thread. Review the images you visited, deselect some, filter by period or app, and move many at once.</td></tr>
+  <tr><td><b>Search</b><br>Tap the magnifying glass to find screenshots by the text they contain. Text recognition runs entirely on your phone, reads all twelve languages and can be turned off at any time.</td></tr>
   <tr><td><b>Appearance</b><br>Light and dark theme, wallpaper colors (Android 12 and later) or four fixed colors, three preview sizes.</td></tr>
   <tr><td><b>Accessibility</b><br>High-contrast theme, layouts that adapt to large fonts (tested at 200 %), distinct descriptions for screen readers. The tunnel effect is off if animations are disabled in Android.</td></tr>
   <tr><td><b>Languages</b><br>Twelve languages, selectable in the app: English, Arabic, Bengali, Simplified Chinese, French, German, Hindi, Indonesian, Portuguese, Russian, Spanish and Urdu.</td></tr>
-  <tr><td><b>Low maintenance</b><br>No account, no database, no background service. The app always shows what is on your phone.</td></tr>
+  <tr><td><b>Low maintenance</b><br>No account, no internet, no ads. The app always shows what is on your phone. Only the text recognition reads new screenshots in the background and keeps their text in a file inside the app.</td></tr>
 </table>
 
 ## Install
@@ -158,7 +159,7 @@ I chose the GNU General Public License (GPL) so that this goodwill is not exploi
 
 This app was developed with AI. The ideas (sessions, time travel and travel log), the decisions and the tests on a real phone are mine. Most of the code, the tests, the translations, the illustrations and this documentation were written by **Claude Opus 5.5** (`claude-opus-5-5`), an AI model by Anthropic, following my instructions. Commits name the model as co-author (`Co-Authored-By: Claude Opus 5.5`). The app was developed privately before it was published, so the history begins with the first public version.
 
-**The app itself contains no AI.** It does not look at what your images show. Sessions are based only on the time of each screenshot, and the app names come from the file names. Time travel compares only these names.
+**Apart from the optional text recognition, the app contains no AI.** For the search, the open-source engine Tesseract reads the text in your screenshots with a small neural network, entirely on your phone. Turning it off deletes all recognized text. Sessions are based only on the time of each screenshot, and the app names come from the file names. Time travel compares only these names.
 
 ### What has been checked, and what has not
 
@@ -186,7 +187,7 @@ To compare it, run `apksigner verify --print-certs` on the APK. The tool is part
 
 ## Development
 
-Written in Kotlin with Jetpack Compose and Material 3. Only Google’s AndroidX libraries and Kotlin’s own libraries are used, and all versions are listed in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
+Written in Kotlin with Jetpack Compose and Material 3. Besides Google’s AndroidX libraries and Kotlin’s own libraries, only the text recognition [Tesseract](https://github.com/tesseract-ocr/tesseract) is used, built from source via [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android). All versions are listed in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/code-dark.svg">
@@ -199,6 +200,8 @@ Written in Kotlin with Jetpack Compose and Material 3. Only Google’s AndroidX 
 | `data/TimeTravel.kt` | Finds similar screenshots and folders, divides time into bars |
 | `data/Folder.kt` | Folders and rules for new folder names |
 | `data/MediaRepository.kt` | The only access to Android’s media library |
+| `data/TextSearch.kt`, `data/TextIndex.kt` | Simplifies recognized text, finds matches despite small reading errors and stores the text |
+| `ocr/` | Text recognition with Tesseract in the background |
 | `data/SettingsRepository.kt` | Appearance and session break; Android stores the language |
 | `MainViewModel.kt` | Loading, moving, undo |
 | `ui/` | Compose interface |
@@ -210,6 +213,8 @@ Open the project in Android Studio, or run:
 ```
 ./gradlew testDebugUnitTest assembleDebug
 ```
+
+Tesseract comes as a Git submodule in `third_party/`. Clone with `git clone --recurse-submodules`, or run `git submodule update --init` afterwards. Building it needs the Android NDK.
 
 <details>
 <summary><b>Signed release builds</b></summary>

@@ -76,7 +76,13 @@ private val Languages = mapOf(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(settings: Settings, onChange: (Settings) -> Unit, onLicenses: () -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(
+    settings: Settings,
+    onChange: (Settings) -> Unit,
+    onLicenses: () -> Unit,
+    onBack: () -> Unit,
+    textRecognitionSupported: Boolean,
+) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -89,6 +95,7 @@ fun SettingsScreen(settings: Settings, onChange: (Settings) -> Unit, onLicenses:
             LanguageSetting()
             AppearanceSettings(settings, onChange)
             AccessibilitySettings(settings, onChange)
+            SearchSettings(settings, onChange, textRecognitionSupported)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) MoveSettings()
             About(onLicenses)
         }
@@ -185,6 +192,25 @@ private fun AccessibilitySettings(settings: Settings, onChange: (Settings) -> Un
     }
 }
 
+/** Auf Handys, die keine Texterkennung können, ist der Schalter aus und gesperrt. */
+@Composable
+private fun SearchSettings(settings: Settings, onChange: (Settings) -> Unit, supported: Boolean) {
+    Section(R.string.section_search)
+    val on = supported && settings.textRecognition
+    Row(
+        Modifier.toggleable(on, enabled = supported, role = Role.Switch) { onChange(settings.copy(textRecognition = it)) }
+            .padding(end = 24.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        SettingText(
+            stringResource(R.string.text_recognition),
+            stringResource(if (supported) R.string.text_recognition_text else R.string.text_recognition_unsupported),
+            Modifier.weight(1f),
+        )
+        Switch(checked = on, onCheckedChange = null, enabled = supported)
+    }
+}
+
 @RequiresApi(Build.VERSION_CODES.S)
 @Composable
 private fun MoveSettings() {
@@ -236,6 +262,8 @@ fun LicensesScreen(onBack: () -> Unit) {
             License(stringResource(R.string.app_name), R.raw.notice)
             HorizontalDivider()
             License("Apache License 2.0", R.raw.libraries, R.raw.apache_2_0)
+            HorizontalDivider()
+            License("Leptonica, libpng, libjpeg", R.raw.native_licenses)
             HorizontalDivider()
             License("GNU General Public License 3.0", R.raw.gpl_3_0)
         }

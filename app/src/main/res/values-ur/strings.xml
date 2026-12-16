@@ -96,7 +96,7 @@
     <string name="licenses_text">GPL لائسنس اور استعمال شدہ لائبریریاں</string>
     <string name="session_gap">سیشنز کے درمیان وقفہ</string>
     <string name="origin">یہ ایپ کیسے بنی</string>
-    <string name="origin_text">m41z3 نے AI (Claude Opus 5.5) کی مدد سے تیار کی۔ خود ایپ میں کوئی AI نہیں اور یہ تجزیہ نہیں کرتی کہ آپ کی تصاویر میں کیا ہے۔</string>
+    <string name="origin_text">m41z3 نے AI (Claude Opus 5.5) کی مدد سے تیار کی۔ صرف اختیاری متن کی پہچان (Tesseract) آپ کی تصاویر کا مواد پڑھتی ہے، اور یہ مکمل طور پر آپ کے فون پر چلتی ہے۔</string>
     <string name="folder_similar">ملتے جلتے اسکرین شاٹس یہاں ہیں</string>
     <string name="travel_older">ماضی کا سفر کریں</string>
     <string name="travel_newer">آج کی طرف سفر کریں</string>
@@ -112,4 +112,18 @@
     <string name="trail_folder">”%s“ میں</string>
     <string name="trail_empty">آپ کے سفر کی کوئی تصویر اس فلٹر سے میل نہیں کھاتی۔</string>
     <string name="trail_visit">وہاں سفر کریں</string>
+    <string name="section_search">تلاش</string>
+    <string name="text_recognition">اسکرین شاٹس میں متن پہچانیں</string>
+    <string name="text_recognition_text">آپ کے فون پر ہی متن پڑھتی ہے تاکہ آپ اسے تلاش کر سکیں۔ آپ کے فون سے کچھ باہر نہیں جاتا۔ بند کرنے سے پہچانا گیا سارا متن مٹ جاتا ہے۔</string>
+    <string name="text_recognition_unsupported">اس فون پر دستیاب نہیں۔</string>
+    <string name="search">تلاش</string>
+    <string name="search_hint">اسکرین شاٹس میں متن تلاش کریں</string>
+    <string name="search_clear">تلاش صاف کریں</string>
+    <string name="search_start">کسی اسکرین شاٹ سے یاد کوئی لفظ لکھیں۔</string>
+    <string name="search_none">کسی اسکرین شاٹ میں یہ متن نہیں ہے۔</string>
+    <string name="search_progress">%2$s میں سے %1$s اسکرین شاٹس کا متن پڑھا گیا۔ جتنا زیادہ پڑھا جائے گا، نتائج اتنے مکمل ہوں گے۔</string>
+    <plurals name="search_results">
+        <item quantity="one">%d اسکرین شاٹ ملا</item>
+        <item quantity="other">%d اسکرین شاٹس ملے</item>
+    </plurals>
 </resources>

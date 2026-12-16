@@ -100,7 +100,7 @@
     <string name="licenses_text">Licença GPL e bibliotecas usadas</string>
     <string name="session_gap">Pausa entre sessões</string>
     <string name="origin">Como este app foi criado</string>
-    <string name="origin_text">Desenvolvido por m41z3 com ajuda de IA (Claude Opus 5.5). O app em si não contém IA e não analisa o que suas imagens mostram.</string>
+    <string name="origin_text">Desenvolvido por m41z3 com ajuda de IA (Claude Opus 5.5). Só o reconhecimento de texto opcional (Tesseract) lê o que suas imagens mostram, e ele funciona inteiramente no seu celular.</string>
     <string name="folder_similar">Capturas semelhantes estão aqui</string>
     <string name="travel_older">Viajar para o passado</string>
     <string name="travel_newer">Viajar em direção a hoje</string>
@@ -116,4 +116,19 @@
     <string name="trail_folder">Em “%s”</string>
     <string name="trail_empty">Nenhuma imagem da sua viagem corresponde a este filtro.</string>
     <string name="trail_visit">Viajar até lá</string>
+    <string name="section_search">Pesquisa</string>
+    <string name="text_recognition">Reconhecer texto nas capturas</string>
+    <string name="text_recognition_text">Lê o texto no seu celular para que você possa pesquisá-lo. Nada sai do seu celular. Desativar apaga todo o texto reconhecido.</string>
+    <string name="text_recognition_unsupported">Não disponível neste celular.</string>
+    <string name="search">Pesquisar</string>
+    <string name="search_hint">Pesquisar texto nas capturas</string>
+    <string name="search_clear">Limpar pesquisa</string>
+    <string name="search_start">Digite uma palavra de que você se lembra de uma captura de tela.</string>
+    <string name="search_none">Nenhuma captura contém este texto.</string>
+    <string name="search_progress">Texto lido de %1$s de %2$s capturas. Os resultados ficam mais completos à medida que a leitura avança.</string>
+    <plurals name="search_results">
+        <item quantity="one">%d captura encontrada</item>
+        <item quantity="many">%d capturas encontradas</item>
+        <item quantity="other">%d capturas encontradas</item>
+    </plurals>
 </resources>

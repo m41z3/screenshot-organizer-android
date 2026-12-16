@@ -84,6 +84,7 @@ fun SessionsScreen(
     onMove: (Session) -> Unit,
     onRetry: () -> Unit,
     onDismissHint: () -> Unit,
+    onSearch: (() -> Unit)? = null,
 ) {
     val showHint = state.showManageMediaHint && !canManageMedia()
     val scroll = TopAppBarDefaults.pinnedScrollBehavior()
@@ -102,6 +103,7 @@ fun SessionsScreen(
                 scrollBehavior = scroll,
             )
         },
+        floatingActionButton = { if (onSearch != null && !state.loading) SearchBubble(onSearch) },
     ) { padding ->
         when {
             state.loading -> Centered(padding) { LoadingIndicator() }

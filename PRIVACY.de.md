@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-[English](PRIVACY.md) · Stand: 15. Dezember 2026
+[English](PRIVACY.md) · Stand: 17. Dezember 2026
 
 Diese Erklärung gilt für die Android-App **Screenshot Organizer** und ihre Projektseite auf GitHub. Entwickler und Kontakt: [m41z3](https://github.com/m41z3).
 
@@ -16,10 +16,11 @@ Die App arbeitet vollständig auf deinem Handy. Sie hat keine Internetberechtigu
 | Die Bilder selbst | Vorschau und Großansicht anzeigen | Nein, nur im Arbeitsspeicher |
 | Bis zu vier zuletzt genutzte Ordner | Beim Verschieben vorschlagen | Ja, auf deinem Handy |
 | Einstellungen wie Design und Sitzungspause sowie schon gesehene Hinweise | Deine Auswahl merken | Ja, auf deinem Handy |
+| In deinen Screenshots erkannter Text (abschaltbar, anfangs an) | Screenshots über ihren Text finden | Ja, auf deinem Handy, bis du die Texterkennung abschaltest |
 
-Beim Verschieben ändert Android den Ordner der Bilder. Die Bilder selbst werden nicht verändert. Die App wertet nicht aus, was auf deinen Bildern zu sehen ist, und trifft keine automatisierten Entscheidungen über dich.
+Beim Verschieben ändert Android den Ordner der Bilder. Die Bilder selbst werden nicht verändert. Außer der abschaltbaren Texterkennung wertet die App nicht aus, was auf deinen Bildern zu sehen ist, und sie trifft keine automatisierten Entscheidungen über dich. Die Texterkennung (Tesseract) läuft vollständig auf deinem Handy, auch im Hintergrund, und sendet nichts. Du kannst sie in den Einstellungen jederzeit abschalten, dann wird aller erkannte Text gelöscht.
 
-Gespeicherte Einstellungen sind von der Cloud-Sicherung von Android ausgenommen und werden beim Deinstallieren gelöscht. Beim Umzug auf ein neues Handy kann das Übertragungsprogramm des Herstellers sie direkt kopieren. Verschobene Bilder bleiben, wo sie sind.
+Gespeicherte Einstellungen und erkannter Text sind von der Cloud-Sicherung von Android ausgenommen und werden beim Deinstallieren gelöscht. Beim Umzug auf ein neues Handy kann das Übertragungsprogramm des Herstellers sie direkt kopieren. Verschobene Bilder bleiben, wo sie sind.
 
 ## Berechtigungen
 

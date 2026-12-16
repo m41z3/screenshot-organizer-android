@@ -114,15 +114,16 @@ Dua tangkapan layar dianggap serupa jika berasal dari <b>aplikasi yang sama</b>.
 
 <table>
   <tr>
-    <td width="36%" align="center" rowspan="7"><img src="docs/id/settings.png" width="250" alt="Tampilan"></td>
+    <td width="36%" align="center" rowspan="8"><img src="docs/id/settings.png" width="250" alt="Tampilan"></td>
     <td><b>Merapikan</b><br>Sesi dengan gambar mini, waktu, dan aplikasi. Pindahkan seluruh sesi atau gambar tertentu ke folder di <code>DCIM</code> dan <code>Pictures</code>, dan urungkan bila perlu. Folder yang sudah berisi tangkapan layar serupa disarankan lebih dulu.</td>
   </tr>
   <tr><td><b>Perjalanan waktu</b><br>Tangkapan layar serupa dari semua sesi dan diagram batang sepanjang waktu. Geser, ketuk, atau seret untuk menjelajah.</td></tr>
   <tr><td><b>Catatan perjalanan</b><br>Rute Anda melintasi waktu, digambarkan sebagai benang merah. Tinjau gambar yang dikunjungi, batalkan pilihan sebagian, saring menurut periode atau aplikasi, dan pindahkan banyak gambar sekaligus.</td></tr>
+  <tr><td><b>Pencarian</b><br>Ketuk kaca pembesar untuk menemukan tangkapan layar lewat teks di dalamnya. Pengenalan teks berjalan sepenuhnya di ponsel Anda, membaca kedua belas bahasa, dan dapat dinonaktifkan kapan saja.</td></tr>
   <tr><td><b>Tampilan</b><br>Tema terang dan gelap, warna dari wallpaper (Android 12 ke atas) atau empat warna tetap, tiga ukuran pratinjau.</td></tr>
   <tr><td><b>Aksesibilitas</b><br>Tema kontras tinggi, penyesuaian dengan huruf besar (diuji pada 200%), deskripsi yang jelas untuk pembaca layar. Efek terowongan tidak muncul jika animasi dimatikan di Android.</td></tr>
   <tr><td><b>Bahasa</b><br>Dua belas bahasa, dapat dipilih di aplikasi.</td></tr>
-  <tr><td><b>Minim perawatan</b><br>Tanpa akun, tanpa basis data, tanpa layanan latar belakang. Aplikasi selalu menampilkan apa yang ada di ponsel Anda.</td></tr>
+  <tr><td><b>Minim perawatan</b><br>Tanpa akun, tanpa internet, tanpa iklan. Aplikasi selalu menampilkan apa yang ada di ponsel Anda. Hanya pengenalan teks yang membaca tangkapan layar baru di latar belakang dan menyimpan teksnya dalam berkas di dalam aplikasi.</td></tr>
 </table>
 
 ## Instalasi
@@ -157,7 +158,7 @@ Saya memilih GNU General Public License (GPL) agar niat baik ini tidak disalahgu
 
 Aplikasi ini dikembangkan dengan AI. Gagasan (sesi, perjalanan waktu, dan catatan perjalanan), keputusan, dan pengujian di ponsel sungguhan berasal dari saya. Sebagian besar kode, pengujian otomatis, terjemahan, ilustrasi, dan dokumentasi ini ditulis oleh <b>Claude Opus 5.5</b> (`claude-opus-5-5`), model AI dari Anthropic, mengikuti arahan saya. Commit mencantumkan model ini sebagai rekan penulis (`Co-Authored-By: Claude Opus 5.5`). Sebelum diterbitkan, aplikasi dikembangkan secara tertutup, jadi riwayatnya dimulai dari versi publik pertama.
 
-<b>Aplikasi ini sendiri tidak berisi AI.</b> Aplikasi tidak menganalisis isi gambar Anda. Sesi hanya didasarkan pada waktu tangkapan layar, dan nama aplikasi diambil dari nama file. Perjalanan waktu juga hanya membandingkan nama-nama ini.
+**Selain pengenalan teks opsional, aplikasi ini tidak berisi AI.** Untuk pencarian, mesin sumber terbuka Tesseract membaca teks pada tangkapan layar Anda dengan jaringan saraf kecil, sepenuhnya di ponsel Anda. Menonaktifkannya menghapus semua teks yang dikenali. Sesi hanya didasarkan pada waktu tiap tangkapan layar, dan nama aplikasi berasal dari nama berkas. Perjalanan waktu juga hanya membandingkan nama-nama ini.
 
 ### Apa yang sudah dan belum diperiksa
 

@@ -112,7 +112,7 @@
     <string name="licenses_text">رخصة GPL والمكتبات المستخدمة</string>
     <string name="session_gap">الفاصل بين الجلسات</string>
     <string name="origin">كيف أُنشئ هذا التطبيق</string>
-    <string name="origin_text">طوّره m41z3 بمساعدة الذكاء الاصطناعي (Claude Opus 5.5). لا يحتوي التطبيق نفسه على ذكاء اصطناعي ولا يحلل محتوى صورك.</string>
+    <string name="origin_text">طوّره m41z3 بمساعدة الذكاء الاصطناعي (Claude Opus 5.5). وحده التعرّف الاختياري على النص (Tesseract) يقرأ محتوى صورك، ويعمل بالكامل على هاتفك.</string>
     <string name="folder_similar">لقطات مشابهة موجودة هنا</string>
     <string name="travel_older">السفر إلى الماضي</string>
     <string name="travel_newer">السفر نحو اليوم</string>
@@ -128,4 +128,22 @@
     <string name="trail_folder">في «%s»</string>
     <string name="trail_empty">لا توجد صورة من رحلتك تطابق هذا الفلتر.</string>
     <string name="trail_visit">السفر إلى هناك</string>
+    <string name="section_search">البحث</string>
+    <string name="text_recognition">التعرّف على النص في لقطات الشاشة</string>
+    <string name="text_recognition_text">يقرأ النص على هاتفك لتتمكن من البحث عنه. لا يغادر أي شيء هاتفك. يؤدي الإيقاف إلى حذف كل النص المتعرَّف عليه.</string>
+    <string name="text_recognition_unsupported">غير متاح على هذا الهاتف.</string>
+    <string name="search">بحث</string>
+    <string name="search_hint">ابحث عن نص في لقطات الشاشة</string>
+    <string name="search_clear">مسح البحث</string>
+    <string name="search_start">اكتب كلمة تتذكرها من لقطة شاشة.</string>
+    <string name="search_none">لا توجد لقطة شاشة تحتوي على هذا النص.</string>
+    <string name="search_progress">قُرئ النص في %1$s من %2$s لقطة شاشة. تكتمل النتائج مع استمرار القراءة.</string>
+    <plurals name="search_results">
+        <item quantity="zero">لم يُعثر على لقطات (%d)</item>
+        <item quantity="one">لقطة شاشة واحدة (%d)</item>
+        <item quantity="two">لقطتا شاشة (%d)</item>
+        <item quantity="few">%d لقطات شاشة</item>
+        <item quantity="many">%d لقطة شاشة</item>
+        <item quantity="other">%d لقطة شاشة</item>
+    </plurals>
 </resources>
