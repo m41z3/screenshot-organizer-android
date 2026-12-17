@@ -110,6 +110,12 @@ Dua tangkapan layar dianggap serupa jika berasal dari <b>aplikasi yang sama</b>.
   <img src="docs/id/trail.gif" width="240" alt="Ikuti benang merahnya.">
 </p>
 
+### Mencari lewat teks
+
+Ketuk <b>kaca pembesar</b> bundar di daftar sesi dan ketik kata yang Anda ingat dari sebuah tangkapan layar. Pencarian menoleransi kesalahan baca kecil dan menampilkan hasil terbaik lebih dulu. Ketuk salah satu hasil untuk menjelajahi waktu dari sana.
+
+Pengenalan teks aktif secara bawaan. Fitur ini membaca tangkapan layar Anda di latar belakang dan menampilkan kemajuannya di notifikasi, tempat Anda dapat menjedanya. Selama belum selesai, hasil pencarian makin lengkap. Yang dibaca adalah bahasa yang Anda gunakan di aplikasi, ditambah bahasa Inggris untuk bahasa yang tidak memakai aksara Latin. Setelah bahasa diganti, semua tangkapan layar dibaca ulang. Menonaktifkannya di setelan akan menghapus semua teks yang dikenali.
+
 ## Fitur
 
 <table>
@@ -119,7 +125,7 @@ Dua tangkapan layar dianggap serupa jika berasal dari <b>aplikasi yang sama</b>.
   </tr>
   <tr><td><b>Perjalanan waktu</b><br>Tangkapan layar serupa dari semua sesi dan diagram batang sepanjang waktu. Geser, ketuk, atau seret untuk menjelajah.</td></tr>
   <tr><td><b>Catatan perjalanan</b><br>Rute Anda melintasi waktu, digambarkan sebagai benang merah. Tinjau gambar yang dikunjungi, batalkan pilihan sebagian, saring menurut periode atau aplikasi, dan pindahkan banyak gambar sekaligus.</td></tr>
-  <tr><td><b>Pencarian</b><br>Ketuk kaca pembesar untuk menemukan tangkapan layar lewat teks di dalamnya. Pengenalan teks berjalan sepenuhnya di ponsel Anda, membaca kedua belas bahasa, dan dapat dinonaktifkan kapan saja.</td></tr>
+  <tr><td><b>Pencarian</b><br>Ketuk kaca pembesar untuk menemukan tangkapan layar lewat teks di dalamnya. Pengenalan teks berjalan sepenuhnya di ponsel Anda, membaca bahasa yang Anda gunakan di aplikasi, dan dapat dinonaktifkan kapan saja.</td></tr>
   <tr><td><b>Tampilan</b><br>Tema terang dan gelap, warna dari wallpaper (Android 12 ke atas) atau empat warna tetap, tiga ukuran pratinjau.</td></tr>
   <tr><td><b>Aksesibilitas</b><br>Tema kontras tinggi, penyesuaian dengan huruf besar (diuji pada 200%), deskripsi yang jelas untuk pembaca layar. Efek terowongan tidak muncul jika animasi dimatikan di Android.</td></tr>
   <tr><td><b>Bahasa</b><br>Dua belas bahasa, dapat dipilih di aplikasi.</td></tr>
@@ -163,7 +169,7 @@ Aplikasi ini dikembangkan dengan AI. Gagasan (sesi, perjalanan waktu, dan catata
 
 ### Apa yang sudah dan belum diperiksa
 
-- Pengujian otomatis mencakup pengelompokan, perjalanan waktu, pemindahan, pengurungan, setelan, bahasa, dan huruf besar. Pengujian berjalan di lingkungan Android simulasi.
+- Pengujian otomatis mencakup pengelompokan, perjalanan waktu, pemindahan, pengurungan, pencarian teks, setelan, bahasa, dan huruf besar. Pengujian berjalan di lingkungan Android simulasi.
 - Di perangkat sungguhan, aplikasi ini sejauh ini hanya digunakan di satu Samsung Galaxy.
 - Belum ada pihak independen yang meninjau kodenya. Tinjauan sangat diterima.
 - Selain bahasa Jerman, belum ada teks yang diperiksa oleh penutur asli.

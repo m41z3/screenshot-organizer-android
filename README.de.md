@@ -111,6 +111,12 @@ Als ähnlich gelten Screenshots aus **derselben App**. Deren Namen liest Screens
   <img src="docs/de/trail.gif" width="240" alt="Reiseverlauf: besuchte Bilder untereinander, verbunden durch einen roten Faden über Balkendiagramme">
 </p>
 
+### Mit Text suchen
+
+Tippe in der Sitzungsliste auf die runde <b>Lupe</b> und gib ein Wort ein, an das du dich von einem Screenshot erinnerst. Die Suche verzeiht kleine Lesefehler und zeigt die besten Treffer zuerst. Tippst du auf einen Treffer, reist du von dort aus durch die Zeit.
+
+Die Texterkennung ist von Anfang an eingeschaltet. Sie liest deine Screenshots im Hintergrund und zeigt den Fortschritt in einer Benachrichtigung, in der du sie auch pausieren kannst. Bis sie fertig ist, werden die Ergebnisse immer vollständiger. Sie liest die Sprache, die du in der App nutzt, bei nicht lateinischen Schriften zusätzlich Englisch. Nach einem Sprachwechsel liest sie alle Screenshots neu. Schaltest du sie in den Einstellungen ab, wird aller erkannte Text gelöscht.
+
 ## Funktionen
 
 <table>
@@ -120,7 +126,7 @@ Als ähnlich gelten Screenshots aus **derselben App**. Deren Namen liest Screens
   </tr>
   <tr><td><b>Zeitreise</b><br>Ähnliche Screenshots aus allen Sitzungen und ein Balkendiagramm über die Zeit. Du reist durch Wischen, Tippen oder Ziehen.</td></tr>
   <tr><td><b>Reiseverlauf</b><br>Deine Route durch die Zeit als roter Faden. Sieh dir die besuchten Bilder an, wähle einzelne ab, filtere nach Zeitraum oder App und verschiebe viele auf einmal.</td></tr>
-  <tr><td><b>Suche</b><br>Tippe auf die Lupe und finde Screenshots über den Text darauf. Die Texterkennung läuft ganz auf deinem Handy, liest alle zwölf Sprachen und lässt sich jederzeit abschalten.</td></tr>
+  <tr><td><b>Suche</b><br>Tippe auf die Lupe und finde Screenshots über den Text darauf. Die Texterkennung läuft ganz auf deinem Handy, liest die Sprache, die du in der App nutzt, und lässt sich jederzeit abschalten.</td></tr>
   <tr><td><b>Aussehen</b><br>Helles und dunkles Design, Farben aus dem Hintergrundbild (ab Android 12) oder vier feste Farben, drei Vorschaugrößen.</td></tr>
   <tr><td><b>Barrierefreiheit</b><br>Design mit hohem Kontrast, Anpassung an große Schrift (getestet bei 200 %), eindeutige Beschreibungen für Screenreader. Sind Animationen in Android abgeschaltet, entfällt der Tunneleffekt.</td></tr>
   <tr><td><b>Sprachen</b><br>Zwölf Sprachen, in der App wählbar: Deutsch, Arabisch, Bengalisch, vereinfachtes Chinesisch, Englisch, Französisch, Hindi, Indonesisch, Portugiesisch, Russisch, Spanisch und Urdu.</td></tr>
@@ -164,7 +170,7 @@ Diese App wurde mit KI entwickelt. Die Ideen (Sitzungen, Zeitreise und Reiseverl
 
 ### Was geprüft ist und was nicht
 
-- Automatische Tests decken Gruppierung, Zeitreise, Verschieben, Rückgängig, Einstellungen, Sprachen und große Schrift ab. Sie laufen in einer simulierten Android-Umgebung.
+- Automatische Tests decken Gruppierung, Zeitreise, Verschieben, Rückgängig, Textsuche, Einstellungen, Sprachen und große Schrift ab. Sie laufen in einer simulierten Android-Umgebung.
 - Auf echter Hardware lief die App bisher nur auf einem Samsung Galaxy.
 - Den Code hat noch niemand unabhängig geprüft. Wer das tun möchte, ist herzlich willkommen.
 - Außer den deutschen wurden die Texte nicht von Muttersprachlern geprüft.

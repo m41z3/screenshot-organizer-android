@@ -111,6 +111,12 @@ Deux captures sont considérées comme similaires si elles proviennent de **la m
   <img src="docs/fr/trail.gif" width="240" alt="Journal de voyage : les images visitées en colonne, reliées par un fil rouge à travers des histogrammes">
 </p>
 
+### Rechercher par le texte
+
+Touchez la <b>loupe</b> ronde dans la liste des sessions et saisissez un mot dont vous vous souvenez sur une capture. La recherche tolère les petites erreurs de lecture et affiche d’abord les meilleurs résultats. Touchez un résultat pour voyager dans le temps à partir de là.
+
+La reconnaissance de texte est activée par défaut. Elle lit vos captures en arrière-plan et affiche sa progression dans une notification, où vous pouvez la mettre en pause. Tant qu’elle n’a pas terminé, les résultats se complètent peu à peu. Elle lit la langue que vous utilisez dans l’application, avec l’anglais en plus pour les langues qui n’utilisent pas l’alphabet latin. Après un changement de langue, elle relit toutes les captures. La désactiver dans les paramètres supprime tout le texte reconnu.
+
 ## Fonctionnalités
 
 <table>
@@ -120,7 +126,7 @@ Deux captures sont considérées comme similaires si elles proviennent de **la m
   </tr>
   <tr><td><b>Voyage dans le temps</b><br>Des captures similaires de toutes les sessions et un histogramme dans le temps. Balayez, touchez ou faites glisser pour voyager.</td></tr>
   <tr><td><b>Journal de voyage</b><br>Votre itinéraire dans le temps, dessiné comme un fil rouge. Passez en revue les images visitées, désélectionnez-en, filtrez par période ou application et déplacez-en beaucoup à la fois.</td></tr>
-  <tr><td><b>Recherche</b><br>Touchez la loupe pour trouver des captures grâce au texte qu’elles contiennent. La reconnaissance de texte fonctionne entièrement sur votre téléphone, lit les douze langues et peut être désactivée à tout moment.</td></tr>
+  <tr><td><b>Recherche</b><br>Touchez la loupe pour trouver des captures grâce au texte qu’elles contiennent. La reconnaissance de texte fonctionne entièrement sur votre téléphone, lit la langue que vous utilisez dans l’application et peut être désactivée à tout moment.</td></tr>
   <tr><td><b>Apparence</b><br>Thème clair et sombre, couleurs du fond d’écran (à partir d’Android 12) ou quatre couleurs fixes, trois tailles d’aperçu.</td></tr>
   <tr><td><b>Accessibilité</b><br>Thème à contraste élevé, adaptation aux grandes polices (testée à 200 %), descriptions distinctes pour les lecteurs d’écran. L’effet de tunnel disparaît si les animations sont désactivées dans Android.</td></tr>
   <tr><td><b>Langues</b><br>Douze langues, au choix dans l’application : français, allemand, anglais, arabe, bengali, chinois simplifié, espagnol, hindi, indonésien, ourdou, portugais et russe.</td></tr>
@@ -164,7 +170,7 @@ Cette application a été développée avec une IA. Les idées (sessions, voyage
 
 ### Ce qui a été vérifié, et ce qui ne l’a pas été
 
-- Des tests automatiques couvrent le regroupement, le voyage dans le temps, le déplacement, l’annulation, les paramètres, les langues et les grandes polices. Ils s’exécutent dans un environnement Android simulé.
+- Des tests automatiques couvrent le regroupement, le voyage dans le temps, le déplacement, l’annulation, la recherche de texte, les paramètres, les langues et les grandes polices. Ils s’exécutent dans un environnement Android simulé.
 - Sur du vrai matériel, l’application n’a été utilisée jusqu’ici que sur un Samsung Galaxy.
 - Personne d’indépendant n’a encore relu le code. Les relectures sont les bienvenues.
 - À l’exception de l’allemand, aucun texte n’a été vérifié par des locuteurs natifs.
