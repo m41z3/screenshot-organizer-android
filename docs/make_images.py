@@ -8,10 +8,12 @@
 3. python3 docs/make_images.py
 
 English images go to docs/, the others to docs/<language>/. travel.gif is large and shared by all languages.
+With the argument "search", only search.gif is rebuilt.
 """
 import base64
 import io
 import random
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -244,6 +246,34 @@ def travel():
     animate(frames, [1100 if i % resting == 0 else 60 for i in range(len(frames))], DOCS / "travel.gif")
 
 
+def taps(language, name):
+    """Frames from <name>.txt: how long each step stays, and a finger that taps where it points afterwards."""
+    size = (360, 360 * 860 // 411)
+    steps = [list(map(int, line.split())) for line in (VIEWS / language / f"{name}.txt").read_text().splitlines()]
+    frames, durations = [], []
+    for number, (hold, x, y) in enumerate(steps):
+        image = view(language, f"{name}_{number:02d}")
+        frames.append(image.convert("RGB").resize(size, Image.Resampling.LANCZOS))
+        durations.append(hold)
+        if x >= 0:
+            # Drawn four times larger and scaled down for smooth edges.
+            radius, dot = 46, Image.new("RGBA", (400, 400))
+            ImageDraw.Draw(dot).ellipse((200 - 4 * radius,) * 2 + (200 + 4 * radius,) * 2, fill=(255, 255, 255, 110),
+                                        outline=(255, 255, 255, 235), width=16)
+            image.alpha_composite(dot.resize((100, 100), Image.Resampling.LANCZOS), (max(0, x - 50), max(0, y - 50)))
+            frames.append(image.convert("RGB").resize(size, Image.Resampling.LANCZOS))
+            durations.append(260)
+    return frames, durations
+
+
+def search(language, path):
+    """Typing a word finds it in screenshots from many sessions, a tap opens one of them."""
+    frames, durations = taps(language, "search")
+    # Start with the results, so that the still image already shows what the search finds.
+    start = max(range(len(durations)), key=durations.__getitem__)
+    animate(frames[start:] + frames[:start], durations[start:] + durations[:start], path, Image.Dither.NONE)
+
+
 def trail(language, path):
     """The travel log in use. trail.txt holds the duration of each step and where a finger taps afterwards."""
     size = (360, 360 * 860 // 411)
@@ -334,9 +364,15 @@ def build(shot, language):
         frames[step] = image.resize((480, 720), Image.Resampling.LANCZOS)
     animate([frames[s] for s in steps], [1900] + [800] * 4 + [1500] + [800] * 4, out / "slider.gif")
     trail(language, out / "trail.gif")
+    search(language, out / "search.gif")
 
 
 def main():
+    if sys.argv[1:] == ["search"]:
+        for language in TEXTS:
+            if (VIEWS / language / "search.txt").exists():
+                search(language, DOCS / "search.gif" if language == "en" else DOCS / language / "search.gif")
+        return
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=2)

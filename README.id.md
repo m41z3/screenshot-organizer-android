@@ -58,6 +58,8 @@ Jadi, Anda tidak lagi merapikan ribuan gambar, melainkan sesi yang jumlahnya jau
 
 Namun, kadang hal yang berkaitan tersebar selama berbulan-bulan, misalnya semua yang Anda simpan dari aplikasi yang sama. Untuk itulah ada <b>perjalanan waktu</b>: Anda <b>menjelajahi</b> tangkapan layar serupa di semua sesi dan melihat kapan diambil. <b>Catatan perjalanan</b> mengubah penjelajahan menjadi <b>pemilihan</b>. Catatan ini mengingat setiap gambar yang dikunjungi, dan Anda menentukan mana yang dipindahkan bersama.
 
+Dan jika Anda hanya ingat tulisan di sebuah tangkapan layar, <b>pencarian</b> menemukannya lewat teksnya, bahkan di antara tangkapan layar yang belum pernah Anda rapikan. Pengenalan teks di ponsel Anda sudah membacanya untuk Anda.
+
 ## Cara kerjanya
 
 <table>
@@ -113,6 +115,10 @@ Dua tangkapan layar dianggap serupa jika berasal dari <b>aplikasi yang sama</b>.
 ### Mencari lewat teks
 
 Ketuk <b>kaca pembesar</b> bundar di daftar sesi dan ketik kata yang Anda ingat dari sebuah tangkapan layar. Pencarian menoleransi kesalahan baca kecil dan menampilkan hasil terbaik lebih dulu. Ketuk salah satu hasil untuk menjelajahi waktu dari sana.
+
+<p align="center">
+  <img src="docs/id/search.gif" width="240" alt="Mencari Oslo menemukan tangkapan layar dari banyak sesi dan folder, satu ketukan membuka salah satunya">
+</p>
 
 Pengenalan teks aktif secara bawaan. Fitur ini membaca tangkapan layar Anda di latar belakang dan menampilkan kemajuannya di notifikasi, tempat Anda dapat menjedanya. Selama belum selesai, hasil pencarian makin lengkap. Yang dibaca adalah bahasa yang Anda gunakan di aplikasi, ditambah bahasa Inggris untuk bahasa yang tidak memakai aksara Latin. Setelah bahasa diganti, semua tangkapan layar dibaca ulang. Menonaktifkannya di setelan akan menghapus semua teks yang dikenali.
 

@@ -59,6 +59,8 @@ So you no longer sort thousands of images, but a much smaller number of sessions
 
 Sometimes, what belongs together is spread over many months, such as everything you saved from the same app. This is where **time travel** comes in: you **explore** similar screenshots across all sessions and see when they were taken. The **travel log** turns exploring into **selecting**. It remembers every image you visited, and you decide which of them to move together.
 
+And if you only remember what a screenshot said, the <b>search</b> finds it by its text, even among screenshots you never sorted. Text recognition on your phone has already read them for you.
+
 ## How it works
 
 <table>
@@ -114,6 +116,10 @@ Two screenshots count as similar if they come from the **same app**. The app rea
 ### Search by text
 
 Tap the round <b>magnifying glass</b> on the session list and type a word you remember from a screenshot. The search tolerates small reading errors and lists the best matches first. Tap a result to travel through time from there.
+
+<p align="center">
+  <img src="docs/search.gif" width="240" alt="Typing Oslo in the search finds screenshots from many sessions and folders, a tap opens one of them">
+</p>
 
 Text recognition is on by default. It reads your screenshots in the background and shows its progress in a notification, where you can pause it. Until it has finished, the results grow more complete. It reads the language you use in the app, plus English for languages with a non-Latin script. After a language change, it reads all screenshots again. Turning it off in the settings deletes all recognized text.
 

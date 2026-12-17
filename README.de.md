@@ -59,6 +59,8 @@ Du sortierst also nicht mehr tausende Bilder, sondern deutlich weniger Sitzungen
 
 Manchmal verteilt sich Zusammengehöriges aber über viele Monate, zum Beispiel alles, was du aus derselben App festgehalten hast. Dafür gibt es die **Zeitreise**: Du **erkundest** ähnliche Screenshots über alle Sitzungen hinweg und siehst, wann sie entstanden sind. Der **Reiseverlauf** macht aus dem Erkunden ein **Auswählen**. Er merkt sich jedes besuchte Bild, und du entscheidest, welche davon du gemeinsam verschiebst.
 
+Und erinnerst du dich nur noch daran, was auf einem Screenshot stand, findet ihn die <b>Suche</b> über seinen Text, auch zwischen Screenshots, die du nie sortiert hast. Die Texterkennung auf deinem Handy hat sie schon für dich gelesen.
+
 ## So funktioniert es
 
 <table>
@@ -114,6 +116,10 @@ Als ähnlich gelten Screenshots aus **derselben App**. Deren Namen liest Screens
 ### Mit Text suchen
 
 Tippe in der Sitzungsliste auf die runde <b>Lupe</b> und gib ein Wort ein, an das du dich von einem Screenshot erinnerst. Die Suche verzeiht kleine Lesefehler und zeigt die besten Treffer zuerst. Tippst du auf einen Treffer, reist du von dort aus durch die Zeit.
+
+<p align="center">
+  <img src="docs/de/search.gif" width="240" alt="Die Suche nach Oslo findet Screenshots aus vielen Sitzungen und Ordnern, ein Tipp öffnet einen davon">
+</p>
 
 Die Texterkennung ist von Anfang an eingeschaltet. Sie liest deine Screenshots im Hintergrund und zeigt den Fortschritt in einer Benachrichtigung, in der du sie auch pausieren kannst. Bis sie fertig ist, werden die Ergebnisse immer vollständiger. Sie liest die Sprache, die du in der App nutzt, bei nicht lateinischen Schriften zusätzlich Englisch. Nach einem Sprachwechsel liest sie alle Screenshots neu. Schaltest du sie in den Einstellungen ab, wird aller erkannte Text gelöscht.
 

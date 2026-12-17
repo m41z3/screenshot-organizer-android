@@ -59,6 +59,8 @@ Vous ne triez donc plus des milliers d’images, mais un nombre bien plus rédui
 
 Parfois, ce qui va ensemble s’étale pourtant sur de nombreux mois, par exemple tout ce que vous avez gardé d’une même application. C’est là qu’intervient le **voyage dans le temps** : vous **explorez** des captures similaires à travers toutes les sessions et voyez quand elles ont été faites. Le **journal de voyage** transforme l’exploration en **sélection**. Il retient chaque image visitée, et vous décidez lesquelles déplacer ensemble.
 
+Et si vous vous souvenez seulement de ce qui figurait sur une capture, la <b>recherche</b> la retrouve grâce à son texte, même parmi des captures que vous n’avez jamais triées. La reconnaissance de texte de votre téléphone les a déjà lues pour vous.
+
 ## Fonctionnement
 
 <table>
@@ -114,6 +116,10 @@ Deux captures sont considérées comme similaires si elles proviennent de **la m
 ### Rechercher par le texte
 
 Touchez la <b>loupe</b> ronde dans la liste des sessions et saisissez un mot dont vous vous souvenez sur une capture. La recherche tolère les petites erreurs de lecture et affiche d’abord les meilleurs résultats. Touchez un résultat pour voyager dans le temps à partir de là.
+
+<p align="center">
+  <img src="docs/fr/search.gif" width="240" alt="La recherche de Oslo trouve des captures de nombreuses sessions et dossiers, un toucher en ouvre une">
+</p>
 
 La reconnaissance de texte est activée par défaut. Elle lit vos captures en arrière-plan et affiche sa progression dans une notification, où vous pouvez la mettre en pause. Tant qu’elle n’a pas terminé, les résultats se complètent peu à peu. Elle lit la langue que vous utilisez dans l’application, avec l’anglais en plus pour les langues qui n’utilisent pas l’alphabet latin. Après un changement de langue, elle relit toutes les captures. La désactiver dans les paramètres supprime tout le texte reconnu.
 

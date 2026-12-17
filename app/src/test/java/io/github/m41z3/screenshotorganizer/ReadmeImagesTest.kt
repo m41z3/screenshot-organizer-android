@@ -15,6 +15,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isSelectable
@@ -27,6 +28,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.test.core.app.ActivityScenario
@@ -34,6 +36,10 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.m41z3.screenshotorganizer.data.SESSION_GAPS
 import io.github.m41z3.screenshotorganizer.data.Settings
 import io.github.m41z3.screenshotorganizer.data.ThemeColor
+import io.github.m41z3.screenshotorganizer.data.normalizeForSearch
+import io.github.m41z3.screenshotorganizer.ocr.TextEngine
+import io.github.m41z3.screenshotorganizer.ocr.TextReader
+import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -86,6 +92,14 @@ class ReadmeImagesTest(private val language: String) {
             "bn" to listOf("বাসা", "রেসিপি", "নরওয়ে ভ্রমণ", "কাজ", "টিউটোরিয়াল"),
             "ar" to listOf("الشقة", "وصفات", "رحلة إلى النرويج", "العمل", "دروس"),
             "ur" to listOf("اپارٹمنٹ", "ترکیبیں", "ناروے کا سفر", "کام", "ٹیوٹوریلز"),
+        )
+
+        /** Das gesuchte Wort und das Sprachmodell, mit dem die Texterkennung es gelesen hätte. */
+        private val SEARCH = mapOf(
+            "en" to ("Oslo" to "eng"), "de" to ("Oslo" to "deu"), "fr" to ("Oslo" to "fra"), "es" to ("Oslo" to "spa"),
+            "pt" to ("Oslo" to "por"), "id" to ("Oslo" to "ind"), "ru" to ("Осло" to "rus+eng"),
+            "zh" to ("奥斯陆" to "chi_sim+eng"), "hi" to ("ओस्लो" to "hin+eng"), "bn" to ("অসলো" to "ben+eng"),
+            "ar" to ("أوسلو" to "ara+eng"), "ur" to ("اوسلو" to "urd+eng"),
         )
     }
 
@@ -196,10 +210,10 @@ class ReadmeImagesTest(private val language: String) {
     }
 
     /** Bild für die Animation: wie lange es steht und wo danach ein Finger tippt. */
-    private fun step(hold: Int, tap: Offset? = null, node: SemanticsNodeInteraction = compose.onRoot()) {
+    private fun step(hold: Int, tap: Offset? = null, node: SemanticsNodeInteraction = compose.onRoot(), name: String = "trail") {
         val number = "$steps".padStart(2, '0')
-        capture("trail_$number", node)
-        File("build/readme/$language/trail.txt").apply { if (steps == 0) delete() }
+        capture("${name}_$number", node)
+        File("build/readme/$language/$name.txt").apply { if (steps == 0) delete() }
             .appendText("$hold ${tap?.x?.toInt() ?: -1} ${tap?.y?.toInt() ?: -1}\n")
         steps++
     }
@@ -330,5 +344,72 @@ class ReadmeImagesTest(private val language: String) {
             compose.onNodeWithContentDescription(text(R.string.settings)).performClick()
             save("settings")
         }
+    }
+
+    /** Ungeordnete Screenshots mehrerer Wochen, in denen die Suche ein Wort findet, auch in schon einsortierten. */
+    @Test
+    fun `Suche erzeugen`() {
+        // Je Sprache eigene Nummern, weil die Vorschaubilder ein anderes Wort zeigen.
+        val base = 5000L + 100 * SEARCH.keys.indexOf(language)
+        id = base
+        val (word, models) = SEARCH.getValue(language)
+        val media = Robolectric.buildContentProvider(FakeMediaProvider::class.java).create("media").get()
+        with(media) {
+            shots(0, "09:02", 0 to "Maps", 3 to "Chrome", 4 to "Maps", 2 to "Notes")
+            shots(1, "18:12", 0 to "Shop", 2 to "Shop", 3 to "Chrome", 4 to "Shop")
+            shots(2, "12:40", 0 to "Chat", 2 to "Chat", 5 to "Video")
+            shots(4, "21:05", 0 to "Video", 4 to "Chrome", 3 to "Chrome", 5 to "Notes")
+            shots(6, "15:20", 0 to "Chat", 3 to "Shop", 2 to "Notes")
+            shots(9, "08:30", 0 to "Chrome", 6 to "Maps", 4 to "Chrome")
+            shots(13, "19:45", 0 to "Shop", 2 to "Video", 3 to "Chat")
+            shots(23, "10:10", 0 to "Chrome", 3 to "Maps")
+            shots(38, "17:00", 0 to "Notes", 4 to "Chrome")
+            shots(52, "11:20", 0 to "Maps", 2 to "Chrome", 3 to "Maps", 4 to "Chrome")
+            rows.filter { it.id - base in 28L..31L }.forEach { it.path = "DCIM/${folders[2]}/" }
+        }
+        // Heute Karte, gestern Hotel, dann Chat, Video, Notizen und ältere, schon einsortierte Bilder.
+        val found = listOf(0, 6, 8, 14, 15, 19, 24, 29, 31).map { base + it }
+        found.forEach { MockScreens.words[it] = word }
+        app.textRecognition.key = TestKey()
+        app.textRecognition.engine = object : TextEngine {
+            override val available = true
+            override fun open(languages: List<String>): TextReader? = null
+        }
+        runBlocking {
+            app.textRecognition.index.open(models)
+            app.textRecognition.index.add(media.rows.associate { it.id to normalizeForSearch(if (it.id in found) word else "") }) { true }
+        }
+        shadowOf(app as Application).grantPermissions(
+            Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.ACCESS_MEDIA_LOCATION,
+        )
+        app.settings.travelHintSeen = true
+        app.updateSettings(Settings(themeColor = ThemeColor.Green))
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitForList()
+            settle()
+            val search = compose.onNodeWithContentDescription(text(R.string.search))
+            step(1400, search.center, name = "search")
+            search.performClick()
+            settle()
+            step(500, name = "search")
+            val field = compose.onNode(hasSetTextAction())
+            val typed = StringBuilder()
+            for (char in word) {
+                typed.append(char)
+                field.performTextInput("$char")
+                val count = app.resources.getQuantityString(R.plurals.search_results, found.size, found.size)
+                compose.waitUntil(5_000) { compose.onAllNodesWithText(count).fetchSemanticsNodes().isNotEmpty() }
+                settle()
+                step(if (typed.length == word.length) 2400 else 220, name = "search")
+            }
+            val shown = compose.onAllNodes(SemanticsMatcher("öffnet ein Bild") {
+                it.config.getOrElseNullable(SemanticsActions.OnClick) { null }?.label == text(R.string.open_image)
+            }).onFirst()
+            step(400, shown.center, name = "search")
+            shown.performClick()
+            repeat(3) { settle() }
+            step(2200, name = "search")
+        }
+        MockScreens.words.clear()
     }
 }
