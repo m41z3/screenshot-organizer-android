@@ -24,8 +24,8 @@ android {
         applicationId = "io.github.m41z3.screenshotorganizer"
         minSdk = 30
         targetSdk = 36
-        versionCode = 14
-        versionName = "2.3"
+        versionCode = 15
+        versionName = "2.4"
     }
 
     androidResources {
