@@ -10,12 +10,16 @@ import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Shader
+import android.graphics.Typeface
 import kotlin.random.Random
 
 /** Malt erfundene App-Bildschirme, damit Tests und README ohne echte Screenshots auskommen. */
 object MockScreens {
     private const val W = 360f
     private const val H = 780f
+
+    /** Wörter, die groß auf einzelnen Bildern stehen, damit die Suche etwas zu finden hat. */
+    val words = mutableMapOf<Long, String>()
 
     fun draw(id: Long, name: String): Bitmap {
         val bitmap = Bitmap.createBitmap(W.toInt(), H.toInt(), Bitmap.Config.ARGB_8888)
@@ -28,6 +32,7 @@ object MockScreens {
             "Notes" in name -> screen.notes()
             else -> screen.article()
         }
+        words[id]?.let(screen::word)
         return bitmap
     }
 
@@ -51,6 +56,18 @@ object MockScreens {
         }
 
         fun background(c: Int) = box(0f, 0f, W, H, c)
+
+        /** Ein Wort auf einer Karte, groß genug, um es auch im Vorschaubild zu lesen. */
+        fun word(text: String) {
+            box(30f, 296f, W - 30f, 404f, 0x33000000, 24f)
+            box(28f, 290f, W - 28f, 398f, Color.WHITE, 24f)
+            paint.color = 0xFF1B1D22.toInt()
+            paint.textSize = 64f
+            paint.typeface = Typeface.DEFAULT_BOLD
+            paint.textAlign = Paint.Align.CENTER
+            canvas.drawText(text, W / 2, 367f, paint)
+            paint.textAlign = Paint.Align.LEFT
+        }
 
         /** Landschaft als Platzhalter für ein Foto. */
         fun photo(l: Float, t: Float, r: Float, b: Float, radius: Float = 0f, shift: Float = 0f) {

@@ -58,6 +58,8 @@ Así ya no ordenas miles de imágenes, sino un número mucho menor de sesiones. 
 
 Sin embargo, a veces lo que va junto se reparte a lo largo de muchos meses, por ejemplo todo lo que guardaste de una misma app. Para eso está el <b>viaje en el tiempo</b>: <b>exploras</b> capturas similares de todas las sesiones y ves cuándo se hicieron. El <b>diario de viaje</b> convierte la exploración en <b>selección</b>. Recuerda cada imagen visitada, y tú decides cuáles mover juntas.
 
+Y si solo recuerdas lo que ponía en una captura, la <b>búsqueda</b> la encuentra por su texto, incluso entre capturas que nunca ordenaste. El reconocimiento de texto de tu teléfono ya las ha leído por ti.
+
 ## Cómo funciona
 
 <table>
@@ -113,6 +115,10 @@ Dos capturas se consideran similares si proceden de <b>la misma app</b>. Su nomb
 ### Buscar por texto
 
 Toca la <b>lupa</b> redonda en la lista de sesiones y escribe una palabra que recuerdes de una captura. La búsqueda tolera pequeños errores de lectura y muestra primero los mejores resultados. Toca un resultado para viajar en el tiempo desde ahí.
+
+<p align="center">
+  <img src="docs/es/search.gif" width="240" alt="Al buscar Oslo aparecen capturas de muchas sesiones y carpetas, y un toque abre una de ellas">
+</p>
 
 El reconocimiento de texto está activado de forma predeterminada. Lee tus capturas en segundo plano y muestra su progreso en una notificación, donde puedes pausarlo. Hasta que termina, los resultados se van completando. Lee el idioma que usas en la app y, en los idiomas que no usan el alfabeto latino, también el inglés. Tras cambiar de idioma, vuelve a leer todas las capturas. Al desactivarlo en los ajustes se borra todo el texto reconocido.
 
