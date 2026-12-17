@@ -231,8 +231,21 @@ private fun TravelPage(
 ) {
     // Bilder ohne App haben keine ähnlichen, dann entscheidet das Bild selbst.
     val similar = remember(all, current.app ?: current.id) { similarTo(current, all) }
+    // Aus dem Verlauf geöffnet, führt Zurück wieder in den Verlauf.
+    val back = {
+        if (travel.fromTrail) {
+            travel.fromTrail = false
+            travel.showTrail = true
+        } else {
+            onBack()
+        }
+    }
     if (travel.showTrail) {
-        BackHandler { travel.showTrail = false }
+        val close = {
+            travel.fromTrail = false
+            travel.showTrail = false
+        }
+        BackHandler(onBack = close)
         TrailScreen(
             shots = travel.trail.mapNotNull(byId::get),
             all = all,
@@ -242,14 +255,15 @@ private fun TravelPage(
             onAdd = { missing -> travel.add(missing.map { it.id }) },
             onVisit = {
                 travel.visit(it.id)
+                travel.fromTrail = true
                 travel.showTrail = false
             },
             onMove = onMove,
-            onBack = { travel.showTrail = false },
+            onBack = close,
         )
         return
     }
-    BackHandler(onBack = onBack)
+    BackHandler(onBack = back)
     // Wer in einer anderen Zeit landet, blättert dort durch die Sitzung, zu der das Bild gehört.
     val sessions = remember(all, gapMinutes) { groupIntoSessions(all, Duration.ofMinutes(gapMinutes.toLong())) }
     val session = openSession?.takeIf { current in it.screenshots } ?: sessions.first { current in it.screenshots }
@@ -261,7 +275,7 @@ private fun TravelPage(
         similar = similar,
         selected = current in selection,
         onToggle = { selection.toggle(current) },
-        onBack = onBack,
+        onBack = back,
     )
 }
 

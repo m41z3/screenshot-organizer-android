@@ -29,12 +29,16 @@ class Travel(
     currentId: Long = startId,
     trail: List<Long> = listOf(startId),
     showTrail: Boolean = false,
+    fromTrail: Boolean = false,
 ) {
     var currentId by mutableLongStateOf(currentId)
         private set
     var trail by mutableStateOf(trail)
         private set
     var showTrail by mutableStateOf(showTrail)
+
+    /** Wahr, wenn das Bild aus dem Reiseverlauf geöffnet wurde. Zurück führt dann wieder dorthin. */
+    var fromTrail by mutableStateOf(fromTrail)
 
     /** Zeigt ein Bild nur im Vorbeifahren. */
     fun pass(id: Long) {
@@ -52,8 +56,10 @@ class Travel(
 
     companion object {
         val Saver = Saver<Travel?, LongArray>(
-            save = { it?.run { longArrayOf(startId, currentId, if (showTrail) 1 else 0) + trail } },
-            restore = { Travel(it[0], it[1], it.drop(3), it[2] == 1L) },
+            save = {
+                it?.run { longArrayOf(startId, currentId, (if (showTrail) 1L else 0L) or (if (fromTrail) 2L else 0L)) + trail }
+            },
+            restore = { Travel(it[0], it[1], it.drop(3), it[2] and 1L != 0L, it[2] and 2L != 0L) },
         )
     }
 }

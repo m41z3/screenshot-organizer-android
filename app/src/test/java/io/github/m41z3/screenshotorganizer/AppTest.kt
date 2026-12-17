@@ -571,6 +571,27 @@ class AppTest {
     }
 
     @Test
+    fun `Zurueck fuehrt aus einem Bild wieder in den Reiseverlauf`() {
+        addHistory()
+        openChrome()
+        compose.onNodeWithContentDescription("In die Vergangenheit reisen").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Reiseverlauf (2)").performClick()
+        compose.onNodeWithText("2 von 2 ausgewählt").assertIsDisplayed()
+        compose.onAllNodes(SemanticsMatcher("Dorthin reisen") {
+            it.config.getOrElseNullable(SemanticsActions.OnClick) { null }?.label == "Dorthin reisen"
+        }).onFirst().performClick()
+        compose.onNodeWithText("2 von 2 ausgewählt").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        compose.onNodeWithText("2 von 2 ausgewählt").assertIsDisplayed()
+        // Aus dem Verlauf zurück geht es zum Bild und von dort wie gewohnt hinaus.
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        compose.onNodeWithText("Reiseverlauf (2)").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        compose.onNodeWithText("7 von 7 ausgewählt").assertIsDisplayed()
+    }
+
+    @Test
     fun `Reise uebersteht das Drehen des Handys`() {
         addHistory()
         openChrome()
