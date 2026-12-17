@@ -111,6 +111,12 @@ Two screenshots count as similar if they come from the **same app**. The app rea
   <img src="docs/trail.gif" width="240" alt="Travel log: visited images in a column, connected by a red thread across bar charts">
 </p>
 
+### Search by text
+
+Tap the round <b>magnifying glass</b> on the session list and type a word you remember from a screenshot. The search tolerates small reading errors and lists the best matches first. Tap a result to travel through time from there.
+
+Text recognition is on by default. It reads your screenshots in the background and shows its progress in a notification, where you can pause it. Until it has finished, the results grow more complete. It reads the language you use in the app, plus English for languages with a non-Latin script. After a language change, it reads all screenshots again. Turning it off in the settings deletes all recognized text.
+
 ## Features
 
 <table>
@@ -120,7 +126,7 @@ Two screenshots count as similar if they come from the **same app**. The app rea
   </tr>
   <tr><td><b>Time travel</b><br>Similar screenshots across all sessions and a bar chart over time. Swipe, tap or drag to travel.</td></tr>
   <tr><td><b>Travel log</b><br>Your route through time, drawn as a red thread. Review the images you visited, deselect some, filter by period or app, and move many at once.</td></tr>
-  <tr><td><b>Search</b><br>Tap the magnifying glass to find screenshots by the text they contain. Text recognition runs entirely on your phone, reads all twelve languages and can be turned off at any time.</td></tr>
+  <tr><td><b>Search</b><br>Tap the magnifying glass to find screenshots by the text they contain. Text recognition runs entirely on your phone, reads the language you use in the app and can be turned off at any time.</td></tr>
   <tr><td><b>Appearance</b><br>Light and dark theme, wallpaper colors (Android 12 and later) or four fixed colors, three preview sizes.</td></tr>
   <tr><td><b>Accessibility</b><br>High-contrast theme, layouts that adapt to large fonts (tested at 200 %), distinct descriptions for screen readers. The tunnel effect is off if animations are disabled in Android.</td></tr>
   <tr><td><b>Languages</b><br>Twelve languages, selectable in the app: English, Arabic, Bengali, Simplified Chinese, French, German, Hindi, Indonesian, Portuguese, Russian, Spanish and Urdu.</td></tr>
@@ -164,7 +170,7 @@ This app was developed with AI. The ideas (sessions, time travel and travel log)
 
 ### What has been checked, and what has not
 
-- Automated tests cover grouping, time travel, moving, undo, settings, languages and large fonts. They run in a simulated Android environment.
+- Automated tests cover grouping, time travel, moving, undo, text search, settings, languages and large fonts. They run in a simulated Android environment.
 - On real hardware, the app has so far only been used on a Samsung Galaxy phone.
 - Nobody independent has reviewed the code yet. Reviews are very welcome.
 - Apart from German, none of the texts have been checked by native speakers.

@@ -110,6 +110,12 @@ Duas capturas são consideradas semelhantes quando vêm <b>do mesmo app</b>. O n
   <img src="docs/pt/trail.gif" width="240" alt="Siga o fio vermelho.">
 </p>
 
+### Pesquisar por texto
+
+Toque na <b>lupa</b> redonda na lista de sessões e digite uma palavra de que você se lembra em uma captura. A pesquisa tolera pequenos erros de leitura e mostra primeiro os melhores resultados. Toque em um resultado para viajar no tempo a partir dali.
+
+O reconhecimento de texto vem ativado. Ele lê suas capturas em segundo plano e mostra o progresso em uma notificação, onde você pode pausá-lo. Até ele terminar, os resultados vão ficando mais completos. Ele lê o idioma que você usa no app e, nos idiomas que não usam o alfabeto latino, também o inglês. Depois de mudar o idioma, ele lê todas as capturas de novo. Desativá-lo nas configurações apaga todo o texto reconhecido.
+
 ## Recursos
 
 <table>
@@ -119,7 +125,7 @@ Duas capturas são consideradas semelhantes quando vêm <b>do mesmo app</b>. O n
   </tr>
   <tr><td><b>Viagem no tempo</b><br>Capturas semelhantes de todas as sessões e um gráfico de barras ao longo do tempo. Deslize, toque ou arraste para viajar.</td></tr>
   <tr><td><b>Diário de viagem</b><br>Sua rota pelo tempo, desenhada como um fio vermelho. Revise as imagens visitadas, desmarque algumas, filtre por período ou app e mova muitas de uma vez.</td></tr>
-  <tr><td><b>Pesquisa</b><br>Toque na lupa para encontrar capturas pelo texto que contêm. O reconhecimento de texto funciona inteiramente no seu celular, lê os doze idiomas e pode ser desativado a qualquer momento.</td></tr>
+  <tr><td><b>Pesquisa</b><br>Toque na lupa para encontrar capturas pelo texto que contêm. O reconhecimento de texto funciona inteiramente no seu celular, lê o idioma que você usa no app e pode ser desativado a qualquer momento.</td></tr>
   <tr><td><b>Aparência</b><br>Tema claro e escuro, cores do papel de parede (a partir do Android 12) ou quatro cores fixas, três tamanhos de miniatura.</td></tr>
   <tr><td><b>Acessibilidade</b><br>Tema de alto contraste, adaptação a fontes grandes (testada em 200%), descrições claras para leitores de tela. O efeito de túnel é desligado se as animações estiverem desativadas no Android.</td></tr>
   <tr><td><b>Idiomas</b><br>Doze idiomas, que podem ser escolhidos no app.</td></tr>
@@ -163,7 +169,7 @@ Este app foi desenvolvido com IA. As ideias (sessões, viagem no tempo e diário
 
 ### O que foi verificado e o que não foi
 
-- Testes automáticos cobrem agrupamento, viagem no tempo, mover, desfazer, configurações, idiomas e fontes grandes. Eles rodam em um ambiente Android simulado.
+- Testes automáticos cobrem agrupamento, viagem no tempo, mover, desfazer, pesquisa de texto, configurações, idiomas e fontes grandes. Eles rodam em um ambiente Android simulado.
 - Em aparelhos reais, o app só foi usado até agora em um Samsung Galaxy.
 - Ninguém independente revisou o código ainda. Revisões são muito bem-vindas.
 - Com exceção do alemão, nenhum texto foi revisado por falantes nativos.
