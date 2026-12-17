@@ -108,20 +108,24 @@ class TextRecognition(
             .map { it.first }
     }
 
-    /** Sprache der App oder des Handys, dazu immer Englisch, das in Screenshots fast überall vorkommt. */
+    /**
+     * Sprache der App oder des Handys. Bei anderen Schriften kommt Englisch dazu, das in Screenshots fast
+     * überall vorkommt. Modelle für lateinische Schrift lesen englische Wörter auch allein, ein zweites
+     * Modell würde nur bremsen.
+     */
     private fun models(): List<String> {
         val locale = AppCompatDelegate.getApplicationLocales()[0]
             ?: Resources.getSystem().configuration.locales[0]
             ?: Locale.ENGLISH
         val primary = MODELS[locale.language] ?: ENGLISH
-        return listOf(primary, ENGLISH).distinct()
+        return if (primary in LATIN) listOf(primary) else listOf(primary, ENGLISH)
     }
 
-    /** Zwei Leser zugleich auf Handys mit genug Kernen und Speicher, sonst einer. */
+    /** Ein Leser je zwei Prozessorkerne, höchstens vier. Jeder braucht etwa 100 MB Speicher. */
     private fun parallelism(): Int {
         val memory = context.getSystemService(ActivityManager::class.java)
-        val strong = Runtime.getRuntime().availableProcessors() >= 4 && memory?.isLowRamDevice == false
-        return if (strong) 2 else 1
+        if (memory == null || memory.isLowRamDevice || memory.memoryClass < 192) return 1
+        return (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
     }
 
     /** Läuft im Hintergrund weiter, auch wenn die App geschlossen wird. */
@@ -144,6 +148,7 @@ class TextRecognition(
         const val TAG = "TextRecognition"
         const val WORK_NAME = "text-recognition"
         const val ENGLISH = "eng"
+        val LATIN = setOf("eng", "deu", "fra", "spa", "por", "ind")
 
         /** So viele Bilder liest ein Leser, bevor das Ergebnis gespeichert wird. */
         const val BATCH = 4

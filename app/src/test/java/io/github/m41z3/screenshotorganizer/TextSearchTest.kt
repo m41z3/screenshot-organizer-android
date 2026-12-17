@@ -66,7 +66,9 @@ class TextSearchTest {
         assertEquals(mapOf(1L to "hallo", 2L to "welt"), reopened.texts.value)
         reopened.retain(setOf(2L))
         assertEquals(mapOf(2L to "welt"), TextIndex(file).apply { open("deu+eng") }.texts.value)
-        // Andere Sprachen: alles wird neu erkannt.
+        // Nur Englisch weggefallen: Der Text bleibt.
+        assertEquals(mapOf(2L to "welt"), TextIndex(file).apply { open("deu") }.texts.value)
+        // Andere Sprache: alles wird neu erkannt.
         assertEquals(emptyMap<Long, String>(), TextIndex(file).apply { open("rus+eng") }.texts.value)
         reopened.clear()
         assertTrue(!file.exists())

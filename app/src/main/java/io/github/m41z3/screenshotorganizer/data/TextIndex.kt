@@ -31,17 +31,15 @@ class TextIndex(private val file: File) {
     val texts: StateFlow<Map<Long, String>> = _texts.asStateFlow()
     private var languages: String? = null
 
-    /** Lädt die Datei. Wurde sie mit anderen Sprachen erstellt, beginnt die Erkennung von vorn. */
+    /** Lädt die Datei. Wurde sie für eine andere Sprache erstellt, beginnt die Erkennung von vorn. */
     suspend fun open(languages: String) = mutex.withLock {
         if (this.languages == languages) return@withLock
         withContext(Dispatchers.IO) {
             val (stored, texts, complete) = read()
-            if (stored == languages && complete) {
-                _texts.value = texts
-            } else {
-                _texts.value = if (stored == languages) texts else emptyMap()
-                rewrite(languages, _texts.value)
-            }
+            // Entscheidend ist die Hauptsprache. Kommt nur Englisch dazu oder fällt weg, bleibt der Text gültig.
+            val same = stored?.substringBefore('+') == languages.substringBefore('+')
+            _texts.value = if (same) texts else emptyMap()
+            if (stored != languages || !complete) rewrite(languages, _texts.value)
             this@TextIndex.languages = languages
         }
     }

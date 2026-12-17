@@ -8,6 +8,11 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.BitmapRegionDecoder
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.Paint
 import android.graphics.Rect
 import android.net.Uri
 import android.os.Build
@@ -129,11 +134,14 @@ class TesseractEngine(context: Context) : TextEngine {
 
         private fun recognize(bitmap: Bitmap): String {
             // Kleine Schrift erkennt Tesseract schlechter, deshalb werden schmale Bilder vergrößert.
-            val input = if (bitmap.width < MIN_WIDTH) {
+            val scaled = if (bitmap.width < MIN_WIDTH) {
                 Bitmap.createScaledBitmap(bitmap, bitmap.width * 2, bitmap.height * 2, true).also { bitmap.recycle() }
             } else {
                 bitmap
             }
+            // Tesseract erwartet dunkle Schrift auf hellem Grund. Helle Schrift probiert es zwar Zeile für
+            // Zeile auch invertiert, das kostet aber ein Drittel mehr Zeit. Dunkle Bilder werden deshalb vorher umgekehrt.
+            val input = if (isDark(scaled)) invert(scaled).also { scaled.recycle() } else scaled
             return try {
                 api.setImage(input)
                 api.getUTF8Text().orEmpty()
@@ -146,12 +154,42 @@ class TesseractEngine(context: Context) : TextEngine {
         override fun close() = api.recycle()
     }
 
+    /** Ob ein Bild überwiegend dunkel ist, etwa im dunklen Design. Geschätzt an einer kleinen Kopie. */
+    private fun isDark(bitmap: Bitmap): Boolean {
+        val height = (SAMPLE * bitmap.height / bitmap.width).coerceIn(1, SAMPLE * 4)
+        val small = Bitmap.createScaledBitmap(bitmap, SAMPLE, height, true)
+        val pixels = IntArray(small.width * small.height)
+        small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
+        if (small !== bitmap) small.recycle()
+        val luminance = pixels.sumOf { (Color.red(it) * 299 + Color.green(it) * 587 + Color.blue(it) * 114) / 1000 }
+        return luminance < pixels.size * 110
+    }
+
+    private fun invert(bitmap: Bitmap): Bitmap {
+        val result = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
+        val paint = Paint().apply {
+            colorFilter = ColorMatrixColorFilter(
+                ColorMatrix(
+                    floatArrayOf(
+                        -1f, 0f, 0f, 0f, 255f,
+                        0f, -1f, 0f, 0f, 255f,
+                        0f, 0f, -1f, 0f, 255f,
+                        0f, 0f, 0f, 1f, 0f,
+                    )
+                )
+            )
+        }
+        Canvas(result).drawBitmap(bitmap, 0f, 0f, paint)
+        return result
+    }
+
     private companion object {
         const val TAG = "TesseractEngine"
         const val MODELS = "fast-4.1.0"
         const val SLICE = 3000
         const val OVERLAP = 200
         const val MIN_WIDTH = 900
+        const val SAMPLE = 32
 
         @Suppress("DEPRECATION")
         fun regionDecoder(stream: InputStream): BitmapRegionDecoder =
