@@ -114,7 +114,7 @@
     <string name="trail_visit">Dorthin reisen</string>
     <string name="section_search">Suche</string>
     <string name="text_recognition">Text in Screenshots erkennen</string>
-    <string name="text_recognition_text">Liest Text auf deinem Handy, damit du danach suchen kannst. Nichts verlässt dein Handy. Ausschalten löscht allen erkannten Text.</string>
+    <string name="text_recognition_text">Liest Text auf deinem Handy, damit du danach suchen kannst. Nichts verlässt dein Handy, und der Text wird verschlüsselt gespeichert. Ausschalten löscht allen erkannten Text.</string>
     <string name="text_recognition_unsupported">Auf diesem Handy nicht verfügbar.</string>
     <string name="search">Suchen</string>
     <string name="search_hint">Text in Screenshots suchen</string>
@@ -126,4 +126,8 @@
         <item quantity="one">%d Screenshot gefunden</item>
         <item quantity="other">%d Screenshots gefunden</item>
     </plurals>
+    <string name="recognition_channel">Texterkennung</string>
+    <string name="recognition_title">Text in Screenshots wird gelesen</string>
+    <string name="recognition_progress">%1$s von %2$s Screenshots</string>
+    <string name="recognition_stop">Anhalten</string>
 </resources>

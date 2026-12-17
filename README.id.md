@@ -123,7 +123,7 @@ Dua tangkapan layar dianggap serupa jika berasal dari <b>aplikasi yang sama</b>.
   <tr><td><b>Tampilan</b><br>Tema terang dan gelap, warna dari wallpaper (Android 12 ke atas) atau empat warna tetap, tiga ukuran pratinjau.</td></tr>
   <tr><td><b>Aksesibilitas</b><br>Tema kontras tinggi, penyesuaian dengan huruf besar (diuji pada 200%), deskripsi yang jelas untuk pembaca layar. Efek terowongan tidak muncul jika animasi dimatikan di Android.</td></tr>
   <tr><td><b>Bahasa</b><br>Dua belas bahasa, dapat dipilih di aplikasi.</td></tr>
-  <tr><td><b>Minim perawatan</b><br>Tanpa akun, tanpa internet, tanpa iklan. Aplikasi selalu menampilkan apa yang ada di ponsel Anda. Hanya pengenalan teks yang membaca tangkapan layar baru di latar belakang dan menyimpan teksnya dalam berkas di dalam aplikasi.</td></tr>
+  <tr><td><b>Minim perawatan</b><br>Tanpa akun, tanpa internet, tanpa iklan. Aplikasi selalu menampilkan apa yang ada di ponsel Anda. Hanya pengenalan teks yang membaca tangkapan layar baru di latar belakang dan menyimpan teksnya secara terenkripsi dalam berkas di dalam aplikasi, dengan kemajuan di notifikasi.</td></tr>
 </table>
 
 ## Instalasi
@@ -143,6 +143,7 @@ Aplikasi ini <b>tidak memiliki izin akses internet</b>. Aplikasi tidak dapat men
 | Foto (semua gambar) | Menampilkan tangkapan layar dan folder |
 | Lokasi foto | Diwajibkan Android untuk memindahkan gambar tanpa bertanya setiap kali; aplikasi tidak membaca lokasi |
 | Pengelolaan media (opsional) | Menghilangkan konfirmasi Android sebelum setiap pemindahan |
+| Notifikasi (opsional) | Menampilkan kemajuan pengenalan teks |
 
 ## Transparansi
 

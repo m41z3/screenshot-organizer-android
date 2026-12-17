@@ -118,7 +118,7 @@
     <string name="trail_visit">Y aller</string>
     <string name="section_search">Recherche</string>
     <string name="text_recognition">Reconnaître le texte des captures</string>
-    <string name="text_recognition_text">Lit le texte sur votre téléphone pour que vous puissiez le rechercher. Rien ne quitte votre téléphone. La désactivation supprime tout le texte reconnu.</string>
+    <string name="text_recognition_text">Lit le texte sur votre téléphone pour que vous puissiez le rechercher. Rien ne quitte votre téléphone, et le texte est enregistré chiffré. La désactivation supprime tout le texte reconnu.</string>
     <string name="text_recognition_unsupported">Non disponible sur ce téléphone.</string>
     <string name="search">Rechercher</string>
     <string name="search_hint">Rechercher du texte dans les captures</string>
@@ -131,4 +131,8 @@
         <item quantity="many">%d captures d’écran trouvées</item>
         <item quantity="other">%d captures d’écran trouvées</item>
     </plurals>
+    <string name="recognition_channel">Reconnaissance de texte</string>
+    <string name="recognition_title">Lecture du texte des captures</string>
+    <string name="recognition_progress">%1$s captures sur %2$s</string>
+    <string name="recognition_stop">Interrompre</string>
 </resources>

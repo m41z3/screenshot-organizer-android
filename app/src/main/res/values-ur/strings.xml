@@ -114,7 +114,7 @@
     <string name="trail_visit">وہاں سفر کریں</string>
     <string name="section_search">تلاش</string>
     <string name="text_recognition">اسکرین شاٹس میں متن پہچانیں</string>
-    <string name="text_recognition_text">آپ کے فون پر ہی متن پڑھتی ہے تاکہ آپ اسے تلاش کر سکیں۔ آپ کے فون سے کچھ باہر نہیں جاتا۔ بند کرنے سے پہچانا گیا سارا متن مٹ جاتا ہے۔</string>
+    <string name="text_recognition_text">آپ کے فون پر ہی متن پڑھتی ہے تاکہ آپ اسے تلاش کر سکیں۔ آپ کے فون سے کچھ باہر نہیں جاتا، اور متن خفیہ کاری کے ساتھ محفوظ ہوتا ہے۔ بند کرنے سے پہچانا گیا سارا متن مٹ جاتا ہے۔</string>
     <string name="text_recognition_unsupported">اس فون پر دستیاب نہیں۔</string>
     <string name="search">تلاش</string>
     <string name="search_hint">اسکرین شاٹس میں متن تلاش کریں</string>
@@ -126,4 +126,8 @@
         <item quantity="one">%d اسکرین شاٹ ملا</item>
         <item quantity="other">%d اسکرین شاٹس ملے</item>
     </plurals>
+    <string name="recognition_channel">متن کی پہچان</string>
+    <string name="recognition_title">اسکرین شاٹس کا متن پڑھا جا رہا ہے</string>
+    <string name="recognition_progress">%2$s میں سے %1$s اسکرین شاٹس</string>
+    <string name="recognition_stop">روکیں</string>
 </resources>

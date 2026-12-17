@@ -57,6 +57,11 @@ class SettingsRepository(context: Context) {
         get() = preferences.getBoolean(KEY_TRAVEL_HINT, false)
         set(value) = preferences.edit { putBoolean(KEY_TRAVEL_HINT, value) }
 
+    /** Android fragt nur einmal, ob die App den Fortschritt der Texterkennung anzeigen darf. */
+    var notificationsAsked: Boolean
+        get() = preferences.getBoolean(KEY_NOTIFICATIONS_ASKED, false)
+        set(value) = preferences.edit { putBoolean(KEY_NOTIFICATIONS_ASKED, value) }
+
     private fun read(): Settings {
         val default = Settings()
         return Settings(
@@ -82,6 +87,7 @@ class SettingsRepository(context: Context) {
         const val KEY_CONTRAST = "high_contrast"
         const val KEY_GAP = "session_gap_minutes"
         const val KEY_TEXT = "text_recognition"
+        const val KEY_NOTIFICATIONS_ASKED = "notifications_asked"
         const val KEY_TRAVEL_HINT = "travel_hint_seen"
     }
 }

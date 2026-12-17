@@ -110,7 +110,7 @@
     <string name="trail_visit">前往该处</string>
     <string name="section_search">搜索</string>
     <string name="text_recognition">识别截图中的文字</string>
-    <string name="text_recognition_text">在手机上读取文字，方便你搜索。任何内容都不会离开你的手机。关闭后会删除所有已识别的文字。</string>
+    <string name="text_recognition_text">在手机上读取文字，方便你搜索。任何内容都不会离开你的手机，文字以加密方式保存。关闭后会删除所有已识别的文字。</string>
     <string name="text_recognition_unsupported">此手机不支持。</string>
     <string name="search">搜索</string>
     <string name="search_hint">搜索截图中的文字</string>
@@ -121,4 +121,8 @@
     <plurals name="search_results">
         <item quantity="other">找到 %d 张截图</item>
     </plurals>
+    <string name="recognition_channel">文字识别</string>
+    <string name="recognition_title">正在读取截图中的文字</string>
+    <string name="recognition_progress">%1$s / %2$s 张截图</string>
+    <string name="recognition_stop">暂停</string>
 </resources>

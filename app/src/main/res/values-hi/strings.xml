@@ -114,7 +114,7 @@
     <string name="trail_visit">वहाँ जाएँ</string>
     <string name="section_search">खोज</string>
     <string name="text_recognition">स्क्रीनशॉट में टेक्स्ट पहचानें</string>
-    <string name="text_recognition_text">आपके फ़ोन पर ही टेक्स्ट पढ़ता है ताकि आप उसे खोज सकें। आपके फ़ोन से कुछ बाहर नहीं जाता। बंद करने पर पहचाना गया सारा टेक्स्ट मिट जाता है।</string>
+    <string name="text_recognition_text">आपके फ़ोन पर ही टेक्स्ट पढ़ता है ताकि आप उसे खोज सकें। आपके फ़ोन से कुछ बाहर नहीं जाता, और टेक्स्ट एन्क्रिप्ट करके सहेजा जाता है। बंद करने पर पहचाना गया सारा टेक्स्ट मिट जाता है।</string>
     <string name="text_recognition_unsupported">इस फ़ोन पर उपलब्ध नहीं है।</string>
     <string name="search">खोजें</string>
     <string name="search_hint">स्क्रीनशॉट में टेक्स्ट खोजें</string>
@@ -126,4 +126,8 @@
         <item quantity="one">%d स्क्रीनशॉट मिला</item>
         <item quantity="other">%d स्क्रीनशॉट मिले</item>
     </plurals>
+    <string name="recognition_channel">टेक्स्ट पहचान</string>
+    <string name="recognition_title">स्क्रीनशॉट का टेक्स्ट पढ़ा जा रहा है</string>
+    <string name="recognition_progress">%2$s में से %1$s स्क्रीनशॉट</string>
+    <string name="recognition_stop">रोकें</string>
 </resources>

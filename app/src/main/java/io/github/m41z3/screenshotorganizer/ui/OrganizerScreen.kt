@@ -3,7 +3,10 @@
 
 package io.github.m41z3.screenshotorganizer.ui
 
+import android.Manifest
 import android.app.Activity
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
@@ -31,10 +34,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.m41z3.screenshotorganizer.MainViewModel
+import io.github.m41z3.screenshotorganizer.OrganizerApp
 import io.github.m41z3.screenshotorganizer.Message
 import io.github.m41z3.screenshotorganizer.R
 import io.github.m41z3.screenshotorganizer.data.Screenshot
@@ -90,6 +96,7 @@ private fun MainPage(
         viewModel.refresh()
         onPauseOrDispose { }
     }
+    NotificationRequest(settings.textRecognition && viewModel.textRecognition.supported)
 
     val consentLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult()
@@ -293,6 +300,23 @@ private fun MessageBar(message: Message?, viewModel: MainViewModel, modifier: Mo
                 if (swipe.currentValue != SwipeToDismissBoxValue.Settled) data.dismiss()
             }
             SwipeToDismissBox(state = swipe, backgroundContent = {}) { Snackbar(data) }
+        }
+    }
+}
+
+/** Fragt einmal, ob die Texterkennung ihren Fortschritt in der Benachrichtigung zeigen darf. */
+@Composable
+private fun NotificationRequest(enabled: Boolean) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !enabled) return
+    val context = LocalContext.current
+    val settings = (context.applicationContext as OrganizerApp).settings
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    LaunchedEffect(Unit) {
+        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        if (!granted && !settings.notificationsAsked) {
+            settings.notificationsAsked = true
+            launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
 }

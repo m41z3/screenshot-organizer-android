@@ -10,11 +10,14 @@ import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
+import androidx.work.ForegroundInfo
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import io.github.m41z3.screenshotorganizer.OrganizerApp
+import io.github.m41z3.screenshotorganizer.data.IndexKey
+import io.github.m41z3.screenshotorganizer.data.KeystoreKey
 import io.github.m41z3.screenshotorganizer.data.MediaRepository
 import io.github.m41z3.screenshotorganizer.data.Screenshot
 import io.github.m41z3.screenshotorganizer.data.SettingsRepository
@@ -46,7 +49,13 @@ class TextRecognition(
     /** Austauschbar für Tests, in denen es die C++-Bibliothek nicht gibt. */
     var engine: TextEngine = TesseractEngine(context)
 
-    val index = TextIndex(File(context.noBackupFilesDir, "text-index.bin"))
+    /** Austauschbar für Tests, in denen es den Android-Keystore nicht gibt. */
+    var key: IndexKey = KeystoreKey("text-index")
+
+    val index = TextIndex(File(context.noBackupFilesDir, "text-index.bin"), object : IndexKey {
+        override fun get() = key.get()
+        override fun delete() = key.delete()
+    })
 
     val supported: Boolean get() = engine.available
 
@@ -68,7 +77,7 @@ class TextRecognition(
     }
 
     /** Liest den Text aller Screenshots, die neuesten zuerst. Endet, wenn alle gelesen sind. */
-    suspend fun run() = coroutineScope {
+    suspend fun run(onProgress: suspend (read: Int, total: Int) -> Unit = { _, _ -> }) = coroutineScope {
         if (!enabled) return@coroutineScope
         val languages = models()
         index.open(languages.joinToString("+"))
@@ -81,6 +90,9 @@ class TextRecognition(
                 index.retain(all.map { it.id }.toSet())
                 val pending = all.filter { it.id !in index.texts.value }.sortedByDescending { it.takenAt }
                 if (pending.isEmpty()) break
+                val total = all.size
+                var read = total - pending.size
+                onProgress(read, total)
                 for (batch in pending.chunked(readers.size * BATCH)) {
                     ensureActive()
                     val texts = batch.chunked(BATCH).zip(readers).map { (shots, reader) ->
@@ -88,6 +100,8 @@ class TextRecognition(
                     }.awaitAll().fold(emptyMap<Long, String>()) { all, part -> all + part }
                     index.add(texts) { enabled }
                     if (!enabled) return@coroutineScope
+                    read += batch.size
+                    onProgress(read, total)
                 }
             }
         } finally {
@@ -128,18 +142,42 @@ class TextRecognition(
         return (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
     }
 
-    /** Läuft im Hintergrund weiter, auch wenn die App geschlossen wird. */
+    /**
+     * Läuft als Vordergrunddienst mit Fortschritt in der Benachrichtigung. So darf Android die Erkennung
+     * nicht ständig unterbrechen, und man sieht jederzeit, dass sie läuft.
+     */
     class Worker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
+        private val progress = ProgressNotification(context, id)
+
         override suspend fun doWork(): Result {
             val recognition = (applicationContext as OrganizerApp).textRecognition
             return try {
-                recognition.run()
+                var shown = false
+                recognition.run { read, total ->
+                    if (!shown) {
+                        shown = true
+                        showForeground(read, total)
+                    } else {
+                        progress.update(read, total)
+                    }
+                }
                 Result.success()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Texterkennung abgebrochen", e)
                 Result.retry()
+            }
+        }
+
+        override suspend fun getForegroundInfo(): ForegroundInfo = progress.foregroundInfo(0, 0)
+
+        private suspend fun showForeground(read: Int, total: Int) {
+            try {
+                setForeground(progress.foregroundInfo(read, total))
+            } catch (e: IllegalStateException) {
+                // Android erlaubt den Start aus dem Hintergrund manchmal nicht. Dann läuft es ohne Benachrichtigung.
+                Log.w(TAG, "Kein Vordergrunddienst", e)
             }
         }
     }

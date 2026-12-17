@@ -116,7 +116,7 @@
     <string name="trail_visit">Travel there</string>
     <string name="section_search">Search</string>
     <string name="text_recognition">Recognize text in screenshots</string>
-    <string name="text_recognition_text">Reads text on your phone so you can search for it. Nothing leaves your phone. Turning this off deletes all recognized text.</string>
+    <string name="text_recognition_text">Reads text on your phone so you can search for it. Nothing leaves your phone, and the text is stored encrypted. Turning this off deletes all recognized text.</string>
     <string name="text_recognition_unsupported">Not available on this phone.</string>
     <string name="search">Search</string>
     <string name="search_hint">Search text in screenshots</string>
@@ -128,4 +128,8 @@
         <item quantity="one">%d screenshot found</item>
         <item quantity="other">%d screenshots found</item>
     </plurals>
+    <string name="recognition_channel">Text recognition</string>
+    <string name="recognition_title">Reading text in screenshots</string>
+    <string name="recognition_progress">%1$s of %2$s screenshots</string>
+    <string name="recognition_stop">Pause</string>
 </resources>

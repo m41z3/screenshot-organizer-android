@@ -122,7 +122,7 @@
     <string name="trail_visit">Перейти туда</string>
     <string name="section_search">Поиск</string>
     <string name="text_recognition">Распознавать текст на скриншотах</string>
-    <string name="text_recognition_text">Читает текст на телефоне, чтобы по нему можно было искать. Ничего не покидает телефон. При отключении весь распознанный текст удаляется.</string>
+    <string name="text_recognition_text">Читает текст на телефоне, чтобы по нему можно было искать. Ничего не покидает телефон, а текст хранится в зашифрованном виде. При отключении весь распознанный текст удаляется.</string>
     <string name="text_recognition_unsupported">Недоступно на этом телефоне.</string>
     <string name="search">Поиск</string>
     <string name="search_hint">Искать текст на скриншотах</string>
@@ -136,4 +136,8 @@
         <item quantity="many">Найдено %d скриншотов</item>
         <item quantity="other">Найдено %d скриншота</item>
     </plurals>
+    <string name="recognition_channel">Распознавание текста</string>
+    <string name="recognition_title">Чтение текста на скриншотах</string>
+    <string name="recognition_progress">%1$s из %2$s скриншотов</string>
+    <string name="recognition_stop">Приостановить</string>
 </resources>

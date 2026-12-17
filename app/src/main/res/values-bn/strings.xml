@@ -114,7 +114,7 @@
     <string name="trail_visit">সেখানে যান</string>
     <string name="section_search">খোঁজা</string>
     <string name="text_recognition">স্ক্রিনশটে লেখা চিনুন</string>
-    <string name="text_recognition_text">আপনার ফোনেই লেখা পড়ে, যাতে আপনি তা খুঁজতে পারেন। আপনার ফোন থেকে কিছুই বাইরে যায় না। বন্ধ করলে চেনা সব লেখা মুছে যায়।</string>
+    <string name="text_recognition_text">আপনার ফোনেই লেখা পড়ে, যাতে আপনি তা খুঁজতে পারেন। আপনার ফোন থেকে কিছুই বাইরে যায় না, আর লেখা এনক্রিপ্ট করে রাখা হয়। বন্ধ করলে চেনা সব লেখা মুছে যায়।</string>
     <string name="text_recognition_unsupported">এই ফোনে পাওয়া যায় না।</string>
     <string name="search">খুঁজুন</string>
     <string name="search_hint">স্ক্রিনশটে লেখা খুঁজুন</string>
@@ -126,4 +126,8 @@
         <item quantity="one">%dটি স্ক্রিনশট পাওয়া গেছে</item>
         <item quantity="other">%dটি স্ক্রিনশট পাওয়া গেছে</item>
     </plurals>
+    <string name="recognition_channel">লেখা চেনা</string>
+    <string name="recognition_title">স্ক্রিনশটের লেখা পড়া হচ্ছে</string>
+    <string name="recognition_progress">%2$sটির মধ্যে %1$sটি স্ক্রিনশট</string>
+    <string name="recognition_stop">থামান</string>
 </resources>

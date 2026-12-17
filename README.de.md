@@ -124,7 +124,7 @@ Als ähnlich gelten Screenshots aus **derselben App**. Deren Namen liest Screens
   <tr><td><b>Aussehen</b><br>Helles und dunkles Design, Farben aus dem Hintergrundbild (ab Android 12) oder vier feste Farben, drei Vorschaugrößen.</td></tr>
   <tr><td><b>Barrierefreiheit</b><br>Design mit hohem Kontrast, Anpassung an große Schrift (getestet bei 200 %), eindeutige Beschreibungen für Screenreader. Sind Animationen in Android abgeschaltet, entfällt der Tunneleffekt.</td></tr>
   <tr><td><b>Sprachen</b><br>Zwölf Sprachen, in der App wählbar: Deutsch, Arabisch, Bengalisch, vereinfachtes Chinesisch, Englisch, Französisch, Hindi, Indonesisch, Portugiesisch, Russisch, Spanisch und Urdu.</td></tr>
-  <tr><td><b>Wartungsarm</b><br>Kein Konto, kein Internet, keine Werbung. Die App zeigt immer, was auf deinem Handy liegt. Nur die Texterkennung liest neue Screenshots im Hintergrund und legt deren Text in einer Datei innerhalb der App ab.</td></tr>
+  <tr><td><b>Wartungsarm</b><br>Kein Konto, kein Internet, keine Werbung. Die App zeigt immer, was auf deinem Handy liegt. Nur die Texterkennung liest neue Screenshots im Hintergrund und legt deren Text verschlüsselt in einer Datei innerhalb der App ab. Den Fortschritt zeigt eine Benachrichtigung.</td></tr>
 </table>
 
 ## Installation
@@ -144,6 +144,7 @@ Die App hat **keine Internetberechtigung**. Sie kann nichts hochladen, und deine
 | Fotos (alle Bilder) | Screenshots und Ordner anzeigen |
 | Standort in Fotos | Von Android verlangt, um Bilder ohne Rückfrage zu verschieben; die App liest keine Standorte aus |
 | Medienverwaltung (freiwillig) | Erspart Androids Rückfrage vor jedem Verschieben |
+| Benachrichtigungen (freiwillig) | Zeigen den Fortschritt der Texterkennung |
 
 ## Transparenz
 

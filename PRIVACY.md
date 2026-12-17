@@ -16,7 +16,7 @@ The app works entirely on your phone. It has no internet permission, no account,
 | The images themselves | Show thumbnails and full-size views | No, only held in memory |
 | Up to four recently used folders | Suggest them when moving | Yes, on your phone |
 | Settings such as theme and session break, and which hints you have seen | Remember your choices | Yes, on your phone |
-| Text recognized in your screenshots (optional, on by default) | Search screenshots by their text | Yes, on your phone, until you turn text recognition off |
+| Text recognized in your screenshots (optional, on by default) | Search screenshots by their text | Yes, on your phone and encrypted (AES-256-GCM, key in the Android Keystore), until you turn text recognition off |
 
 When you move images, Android changes their folder. The images themselves are not altered. Apart from the optional text recognition, the app does not evaluate what your images show, and it makes no automated decisions about you. Text recognition (Tesseract) runs entirely on your phone, also in the background, and sends nothing anywhere. You can turn it off in the settings at any time, which deletes all recognized text.
 
@@ -27,6 +27,7 @@ Stored settings and recognized text are excluded from Android’s cloud backup a
 - **Photos (all images):** required to show screenshots and folders.
 - **Photo location:** Android requires it, together with media management, to move images without asking each time. The app does not read locations.
 - **Media management:** optional, skips Android’s confirmation before each move.
+- **Notifications:** optional, show the progress of text recognition while it runs in the foreground.
 
 You can withdraw all permissions at any time in Android’s settings.
 

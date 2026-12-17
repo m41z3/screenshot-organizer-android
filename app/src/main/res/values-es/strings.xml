@@ -118,7 +118,7 @@
     <string name="trail_visit">Viajar allí</string>
     <string name="section_search">Búsqueda</string>
     <string name="text_recognition">Reconocer texto en capturas</string>
-    <string name="text_recognition_text">Lee el texto en tu teléfono para que puedas buscarlo. Nada sale de tu teléfono. Al desactivarlo se borra todo el texto reconocido.</string>
+    <string name="text_recognition_text">Lee el texto en tu teléfono para que puedas buscarlo. Nada sale de tu teléfono, y el texto se guarda cifrado. Al desactivarlo se borra todo el texto reconocido.</string>
     <string name="text_recognition_unsupported">No disponible en este teléfono.</string>
     <string name="search">Buscar</string>
     <string name="search_hint">Buscar texto en capturas</string>
@@ -131,4 +131,8 @@
         <item quantity="many">%d capturas encontradas</item>
         <item quantity="other">%d capturas encontradas</item>
     </plurals>
+    <string name="recognition_channel">Reconocimiento de texto</string>
+    <string name="recognition_title">Leyendo el texto de las capturas</string>
+    <string name="recognition_progress">%1$s de %2$s capturas</string>
+    <string name="recognition_stop">Pausar</string>
 </resources>

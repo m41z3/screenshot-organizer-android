@@ -124,7 +124,7 @@ Deux captures sont considérées comme similaires si elles proviennent de **la m
   <tr><td><b>Apparence</b><br>Thème clair et sombre, couleurs du fond d’écran (à partir d’Android 12) ou quatre couleurs fixes, trois tailles d’aperçu.</td></tr>
   <tr><td><b>Accessibilité</b><br>Thème à contraste élevé, adaptation aux grandes polices (testée à 200 %), descriptions distinctes pour les lecteurs d’écran. L’effet de tunnel disparaît si les animations sont désactivées dans Android.</td></tr>
   <tr><td><b>Langues</b><br>Douze langues, au choix dans l’application : français, allemand, anglais, arabe, bengali, chinois simplifié, espagnol, hindi, indonésien, ourdou, portugais et russe.</td></tr>
-  <tr><td><b>Peu d’entretien</b><br>Pas de compte, pas d’internet, pas de publicité. L’application montre toujours ce qui se trouve sur votre téléphone. Seule la reconnaissance de texte lit les nouvelles captures en arrière-plan et garde leur texte dans un fichier interne à l’application.</td></tr>
+  <tr><td><b>Peu d’entretien</b><br>Pas de compte, pas d’internet, pas de publicité. L’application montre toujours ce qui se trouve sur votre téléphone. Seule la reconnaissance de texte lit les nouvelles captures en arrière-plan et garde leur texte chiffré dans un fichier interne à l’application, avec la progression affichée dans une notification.</td></tr>
 </table>
 
 ## Installation
@@ -144,6 +144,7 @@ L’application n’a **aucune autorisation d’accès à Internet**. Elle ne pe
 | Photos (toutes les images) | Afficher les captures et les dossiers |
 | Position des photos | Exigée par Android pour déplacer des images sans confirmation ; l’application ne lit aucune position |
 | Gestion des fichiers multimédias (facultative) | Éviter la confirmation d’Android avant chaque déplacement |
+| Notifications (facultatif) | Afficher la progression de la reconnaissance de texte |
 
 ## Transparence
 

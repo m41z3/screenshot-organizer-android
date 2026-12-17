@@ -130,7 +130,7 @@
     <string name="trail_visit">السفر إلى هناك</string>
     <string name="section_search">البحث</string>
     <string name="text_recognition">التعرّف على النص في لقطات الشاشة</string>
-    <string name="text_recognition_text">يقرأ النص على هاتفك لتتمكن من البحث عنه. لا يغادر أي شيء هاتفك. يؤدي الإيقاف إلى حذف كل النص المتعرَّف عليه.</string>
+    <string name="text_recognition_text">يقرأ النص على هاتفك لتتمكن من البحث عنه. لا يغادر أي شيء هاتفك، ويُحفظ النص مشفّرًا. يؤدي الإيقاف إلى حذف كل النص المتعرَّف عليه.</string>
     <string name="text_recognition_unsupported">غير متاح على هذا الهاتف.</string>
     <string name="search">بحث</string>
     <string name="search_hint">ابحث عن نص في لقطات الشاشة</string>
@@ -146,4 +146,8 @@
         <item quantity="many">%d لقطة شاشة</item>
         <item quantity="other">%d لقطة شاشة</item>
     </plurals>
+    <string name="recognition_channel">التعرّف على النص</string>
+    <string name="recognition_title">جارٍ قراءة النص في لقطات الشاشة</string>
+    <string name="recognition_progress">%1$s من %2$s لقطة شاشة</string>
+    <string name="recognition_stop">إيقاف مؤقت</string>
 </resources>

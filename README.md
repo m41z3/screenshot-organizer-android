@@ -124,7 +124,7 @@ Two screenshots count as similar if they come from the **same app**. The app rea
   <tr><td><b>Appearance</b><br>Light and dark theme, wallpaper colors (Android 12 and later) or four fixed colors, three preview sizes.</td></tr>
   <tr><td><b>Accessibility</b><br>High-contrast theme, layouts that adapt to large fonts (tested at 200 %), distinct descriptions for screen readers. The tunnel effect is off if animations are disabled in Android.</td></tr>
   <tr><td><b>Languages</b><br>Twelve languages, selectable in the app: English, Arabic, Bengali, Simplified Chinese, French, German, Hindi, Indonesian, Portuguese, Russian, Spanish and Urdu.</td></tr>
-  <tr><td><b>Low maintenance</b><br>No account, no internet, no ads. The app always shows what is on your phone. Only the text recognition reads new screenshots in the background and keeps their text in a file inside the app.</td></tr>
+  <tr><td><b>Low maintenance</b><br>No account, no internet, no ads. The app always shows what is on your phone. Only the text recognition reads new screenshots in the background and keeps their text encrypted in a file inside the app, with progress shown in a notification.</td></tr>
 </table>
 
 ## Install
@@ -144,6 +144,7 @@ The app has **no internet permission**. It cannot upload anything, and your imag
 | Photos (all images) | Show screenshots and folders |
 | Photo location | Required by Android to move images without asking each time; the app does not read locations |
 | Media management (optional) | Skip Android’s confirmation before each move |
+| Notifications (optional) | Show the progress of text recognition |
 
 ## Transparency
 

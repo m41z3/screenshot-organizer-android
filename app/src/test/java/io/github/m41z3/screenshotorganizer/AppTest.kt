@@ -242,6 +242,7 @@ class AppTest {
 
     /** Tut so, als könne das Gerät Text erkennen, und legt schon erkannten Text an. */
     private fun fakeRecognition(available: Boolean, texts: Map<Long, String> = emptyMap()) {
+        app.textRecognition.key = TestKey()
         app.textRecognition.engine = object : TextEngine {
             override val available = available
             override fun open(languages: List<String>): TextReader? = null

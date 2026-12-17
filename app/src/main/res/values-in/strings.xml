@@ -110,7 +110,7 @@
     <string name="trail_visit">Pergi ke sana</string>
     <string name="section_search">Pencarian</string>
     <string name="text_recognition">Kenali teks di screenshot</string>
-    <string name="text_recognition_text">Membaca teks di ponsel Anda agar dapat dicari. Tidak ada yang keluar dari ponsel Anda. Menonaktifkannya menghapus semua teks yang dikenali.</string>
+    <string name="text_recognition_text">Membaca teks di ponsel Anda agar dapat dicari. Tidak ada yang keluar dari ponsel Anda, dan teks disimpan terenkripsi. Menonaktifkannya menghapus semua teks yang dikenali.</string>
     <string name="text_recognition_unsupported">Tidak tersedia di ponsel ini.</string>
     <string name="search">Cari</string>
     <string name="search_hint">Cari teks di screenshot</string>
@@ -121,4 +121,8 @@
     <plurals name="search_results">
         <item quantity="other">%d screenshot ditemukan</item>
     </plurals>
+    <string name="recognition_channel">Pengenalan teks</string>
+    <string name="recognition_title">Membaca teks di screenshot</string>
+    <string name="recognition_progress">%1$s dari %2$s screenshot</string>
+    <string name="recognition_stop">Jeda</string>
 </resources>

@@ -123,7 +123,7 @@ Dos capturas se consideran similares si proceden de <b>la misma app</b>. Su nomb
   <tr><td><b>Apariencia</b><br>Tema claro y oscuro, colores del fondo de pantalla (desde Android 12) o cuatro colores fijos, tres tamaños de miniatura.</td></tr>
   <tr><td><b>Accesibilidad</b><br>Tema de contraste alto, adaptación a letra grande (probada al 200 %), descripciones claras para lectores de pantalla. El efecto túnel desaparece si las animaciones están desactivadas en Android.</td></tr>
   <tr><td><b>Idiomas</b><br>Doce idiomas, que se pueden elegir en la app.</td></tr>
-  <tr><td><b>Poco mantenimiento</b><br>Sin cuenta, sin internet, sin anuncios. La app siempre muestra lo que hay en tu teléfono. Solo el reconocimiento de texto lee las capturas nuevas en segundo plano y guarda su texto en un archivo dentro de la app.</td></tr>
+  <tr><td><b>Poco mantenimiento</b><br>Sin cuenta, sin internet, sin anuncios. La app siempre muestra lo que hay en tu teléfono. Solo el reconocimiento de texto lee las capturas nuevas en segundo plano y guarda su texto cifrado en un archivo dentro de la app, con el progreso en una notificación.</td></tr>
 </table>
 
 ## Instalación
@@ -143,6 +143,7 @@ La app <b>no tiene permiso de acceso a Internet</b>. No puede subir nada y tus i
 | Fotos (todas las imágenes) | Mostrar capturas y carpetas |
 | Ubicación de las fotos | Android lo exige para mover imágenes sin preguntar cada vez; la app no lee ubicaciones |
 | Gestión de archivos multimedia (opcional) | Evita la confirmación de Android antes de cada movimiento |
+| Notificaciones (opcional) | Mostrar el progreso del reconocimiento de texto |
 
 ## Transparencia
 
