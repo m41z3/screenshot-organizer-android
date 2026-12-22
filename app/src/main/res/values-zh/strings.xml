@@ -89,7 +89,7 @@
     <string name="report_problem">反馈问题</string>
     <string name="report_problem_text">在浏览器中打开 GitHub</string>
     <string name="licenses">许可</string>
-    <string name="licenses_text">GPL 许可证及所用的库</string>
+    <string name="licenses_text">MIT 许可证及所用的库</string>
     <string name="session_gap">时段之间的间隔</string>
     <string name="origin">本应用的开发方式</string>
     <string name="origin_text">由 m41z3 借助人工智能（Claude Opus 5.5）开发。只有可关闭的文字识别（Tesseract）会读取图片中的内容，且完全在你的手机上运行。</string>

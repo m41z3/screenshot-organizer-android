@@ -89,7 +89,7 @@
     <string name="report_problem">Laporkan masalah</string>
     <string name="report_problem_text">Membuka GitHub di browser</string>
     <string name="licenses">Lisensi</string>
-    <string name="licenses_text">Lisensi GPL dan pustaka yang digunakan</string>
+    <string name="licenses_text">Lisensi MIT dan pustaka yang digunakan</string>
     <string name="session_gap">Jeda antarsesi</string>
     <string name="origin">Cara aplikasi ini dibuat</string>
     <string name="origin_text">Dikembangkan oleh m41z3 dengan bantuan AI (Claude Opus 5.5). Hanya pengenalan teks opsional (Tesseract) yang membaca isi gambar Anda, dan itu berjalan sepenuhnya di ponsel Anda.</string>

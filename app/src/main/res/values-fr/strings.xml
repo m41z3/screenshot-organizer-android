@@ -97,7 +97,7 @@
     <string name="report_problem">Signaler un problème</string>
     <string name="report_problem_text">Ouvre GitHub dans le navigateur</string>
     <string name="licenses">Licences</string>
-    <string name="licenses_text">Licence GPL et bibliothèques utilisées</string>
+    <string name="licenses_text">Licence MIT et bibliothèques utilisées</string>
     <string name="session_gap">Pause entre les sessions</string>
     <string name="origin">Comment cette application a été créée</string>
     <string name="origin_text">Développée par m41z3 avec l’aide d’une IA (Claude Opus 5.5). Seule la reconnaissance de texte facultative (Tesseract) lit le contenu de vos images, et elle fonctionne entièrement sur votre téléphone.</string>

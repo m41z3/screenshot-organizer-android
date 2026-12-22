@@ -109,7 +109,7 @@
     <string name="report_problem">الإبلاغ عن مشكلة</string>
     <string name="report_problem_text">يفتح GitHub في المتصفح</string>
     <string name="licenses">التراخيص</string>
-    <string name="licenses_text">رخصة GPL والمكتبات المستخدمة</string>
+    <string name="licenses_text">رخصة MIT والمكتبات المستخدمة</string>
     <string name="session_gap">الفاصل بين الجلسات</string>
     <string name="origin">كيف أُنشئ هذا التطبيق</string>
     <string name="origin_text">طوّره m41z3 بمساعدة الذكاء الاصطناعي (Claude Opus 5.5). وحده التعرّف الاختياري على النص (Tesseract) يقرأ محتوى صورك، ويعمل بالكامل على هاتفك.</string>

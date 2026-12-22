@@ -93,7 +93,7 @@
     <string name="report_problem">مسئلے کی اطلاع دیں</string>
     <string name="report_problem_text">براؤزر میں GitHub کھولتا ہے</string>
     <string name="licenses">لائسنس</string>
-    <string name="licenses_text">GPL لائسنس اور استعمال شدہ لائبریریاں</string>
+    <string name="licenses_text">MIT لائسنس اور استعمال شدہ لائبریریاں</string>
     <string name="session_gap">سیشنز کے درمیان وقفہ</string>
     <string name="origin">یہ ایپ کیسے بنی</string>
     <string name="origin_text">m41z3 نے AI (Claude Opus 5.5) کی مدد سے تیار کی۔ صرف اختیاری متن کی پہچان (Tesseract) آپ کی تصاویر کا مواد پڑھتی ہے، اور یہ مکمل طور پر آپ کے فون پر چلتی ہے۔</string>

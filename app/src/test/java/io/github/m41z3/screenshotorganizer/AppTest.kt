@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 m41z3
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 
 package io.github.m41z3.screenshotorganizer
 
@@ -343,12 +343,12 @@ class AppTest {
         val opened = shadowOf(app as Application).nextStartedActivity
         assertEquals("https://github.com/m41z3/screenshot-organizer-android/blob/main/PRIVACY.md", opened.dataString)
         compose.onNodeWithText("Lizenzen").performScrollTo().performClick()
-        compose.onNodeWithText("Copyright (C) 2026 m41z3").assertExists()
+        compose.onNodeWithText("Copyright (c) 2026 m41z3").assertExists()
         compose.onAllNodesWithText("Apache License", substring = true).onFirst().assertExists()
         compose.onNodeWithText("Copyright JetBrains", substring = true).assertExists()
         compose.onNodeWithText("Material Icons", substring = true).assertExists()
-        compose.onNodeWithText("GNU General Public License 3.0").assertExists()
-        compose.onAllNodesWithText("MIT License", substring = true).assertCountEquals(0)
+        compose.onNodeWithText("MIT License").assertExists()
+        compose.onAllNodesWithText("GNU General Public License", substring = true).assertCountEquals(0)
         compose.onNodeWithText("[name of copyright owner]", substring = true).assertDoesNotExist()
         save("11_lizenzen")
     }

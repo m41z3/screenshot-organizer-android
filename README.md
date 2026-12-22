@@ -21,7 +21,7 @@
   <a href="https://github.com/m41z3/screenshot-organizer-android/releases/latest"><img src="https://img.shields.io/badge/Download-APK-12544B?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK"></a>
   <img src="https://img.shields.io/badge/Android-11%2B-23806F?style=for-the-badge" alt="Android 11 or later">
   <img src="https://img.shields.io/badge/Internet_access-none-23806F?style=for-the-badge" alt="No internet access">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-23806F?style=for-the-badge" alt="GPL 3.0 license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-23806F?style=for-the-badge" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -162,11 +162,7 @@ The app has **no internet permission**. It cannot upload anything, and your imag
 
 ### Why it is free
 
-I built this app to solve my own screenshot problem and share it because others probably have the same one. There is no price, no advertising, no donation link and no tracking, and I do not intend to make money with it. I maintain it in my spare time, so please do not expect fixed release dates or guaranteed support. The GPL allows anyone to continue the project independently.
-
-### Why the GPL
-
-I chose the GNU General Public License (GPL) so that this goodwill is not exploited. Everyone may use, study, change and share the app. Whoever passes on a version of it, modified or not, must also offer its source code and grant everyone the same freedoms. Charging money is not forbidden, but nobody may turn the app into a closed product and lock others out in order to earn from it.
+I built this app to solve my own screenshot problem and share it because others probably have the same one. There is no price, no advertising, no donation link and no tracking, and I do not intend to make money with it. I maintain it in my spare time, so please do not expect fixed release dates or guaranteed support. The MIT license allows anyone to continue the project independently.
 
 ### How this app was made
 
@@ -263,6 +259,6 @@ Bug reports, ideas, code reviews and better translations are welcome. Please rem
 
 ## License
 
-[GPL 3.0 or later](LICENSE) © 2026 m41z3
+[MIT license](LICENSE) © 2026 m41z3. It applies to all releases after version 2.4.1.
 
 The app also contains libraries from Google, JetBrains and others as well as icons from Google’s Material Icons, all licensed under Apache 2.0. The full list is in the app under Settings, Licenses.

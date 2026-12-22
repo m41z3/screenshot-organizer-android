@@ -21,7 +21,7 @@
   <a href="https://github.com/m41z3/screenshot-organizer-android/releases/latest"><img src="https://img.shields.io/badge/Download-APK-12544B?style=for-the-badge&logo=android&logoColor=white" alt="APK herunterladen"></a>
   <img src="https://img.shields.io/badge/Android-ab_11-23806F?style=for-the-badge" alt="Ab Android 11">
   <img src="https://img.shields.io/badge/Internetzugriff-keiner-23806F?style=for-the-badge" alt="Kein Internetzugriff">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-GPL--3.0-23806F?style=for-the-badge" alt="Lizenz: GPL 3.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-MIT-23806F?style=for-the-badge" alt="Lizenz: MIT"></a>
 </p>
 
 <p align="center">
@@ -162,11 +162,7 @@ Die App hat **keine Internetberechtigung**. Sie kann nichts hochladen, und deine
 
 ### Warum sie kostenlos ist
 
-Ich habe diese App gebaut, um mein eigenes Screenshot-Chaos zu lösen, und teile sie, weil es anderen vermutlich genauso geht. Es gibt keinen Preis, keine Werbung, keinen Spendenlink und kein Tracking, und ich will damit kein Geld verdienen. Ich pflege die App in meiner Freizeit. Bitte erwarte deshalb keine festen Termine und keinen garantierten Support. Dank der GPL kann jeder das Projekt eigenständig weiterführen.
-
-### Warum die GPL
-
-Ich habe die GNU General Public License (GPL) gewählt, damit dieser gute Wille nicht ausgenutzt wird. Alle dürfen die App nutzen, untersuchen, verändern und weitergeben. Wer eine Version weitergibt, ob verändert oder nicht, muss aber auch deren Quellcode anbieten und allen dieselben Freiheiten einräumen. Geld zu verlangen ist damit nicht verboten. Niemand darf die App aber zu einem geschlossenen Produkt machen und andere aussperren, um daran zu verdienen.
+Ich habe diese App gebaut, um mein eigenes Screenshot-Chaos zu lösen, und teile sie, weil es anderen vermutlich genauso geht. Es gibt keinen Preis, keine Werbung, keinen Spendenlink und kein Tracking, und ich will damit kein Geld verdienen. Ich pflege die App in meiner Freizeit. Bitte erwarte deshalb keine festen Termine und keinen garantierten Support. Dank der MIT-Lizenz kann jeder das Projekt eigenständig weiterführen.
 
 ### Wie diese App entstanden ist
 
@@ -263,6 +259,6 @@ Fehlerberichte, Ideen, Code-Reviews und bessere Übersetzungen sind willkommen, 
 
 ## Lizenz
 
-[GPL-3.0-or-later](LICENSE) © 2026 m41z3
+[MIT-Lizenz](LICENSE) © 2026 m41z3. Sie gilt für alle Veröffentlichungen nach Version 2.4.1.
 
 Die App enthält außerdem Bibliotheken von Google, JetBrains und anderen sowie Symbole aus Googles Material Icons, alle unter Apache 2.0. Die vollständige Liste steht in der App unter „Einstellungen“, „Lizenzen“.

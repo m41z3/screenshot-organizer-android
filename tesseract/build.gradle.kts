@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 m41z3
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 
 // Baut die Texterkennung Tesseract samt Leptonica aus dem Quellcode von Tesseract4Android
 // (Apache License 2.0). Der Code liegt als Git-Submodul in third_party/ und bleibt unverändert.
