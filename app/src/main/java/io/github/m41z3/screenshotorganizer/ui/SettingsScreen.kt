@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 m41z3
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 
 package io.github.m41z3.screenshotorganizer.ui
 
@@ -264,8 +264,6 @@ fun LicensesScreen(onBack: () -> Unit) {
             License("Apache License 2.0", R.raw.libraries, R.raw.apache_2_0)
             HorizontalDivider()
             License("Leptonica, libpng, libjpeg", R.raw.native_licenses)
-            HorizontalDivider()
-            License("GNU General Public License 3.0", R.raw.gpl_3_0)
         }
     }
 }

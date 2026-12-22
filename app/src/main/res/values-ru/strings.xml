@@ -101,7 +101,7 @@
     <string name="report_problem">Сообщить о проблеме</string>
     <string name="report_problem_text">Откроет GitHub в браузере</string>
     <string name="licenses">Лицензии</string>
-    <string name="licenses_text">Лицензия GPL и используемые библиотеки</string>
+    <string name="licenses_text">Лицензия MIT и используемые библиотеки</string>
     <string name="session_gap">Перерыв между сеансами</string>
     <string name="origin">Как создано это приложение</string>
     <string name="origin_text">Разработано m41z3 с помощью ИИ (Claude Opus 5.5). Только отключаемое распознавание текста (Tesseract) читает содержимое изображений, и оно работает полностью на телефоне.</string>

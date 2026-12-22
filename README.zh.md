@@ -21,7 +21,7 @@
   <a href="https://github.com/m41z3/screenshot-organizer-android/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-APK-12544B?style=for-the-badge&logo=android&logoColor=white" alt="下载 APK"></a>
   <img src="https://img.shields.io/badge/Android-11%2B-23806F?style=for-the-badge" alt="Android 11 或更高版本">
   <img src="https://img.shields.io/badge/%E8%81%94%E7%BD%91%E6%9D%83%E9%99%90-%E6%97%A0-23806F?style=for-the-badge" alt="无联网权限">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-GPL--3.0-23806F?style=for-the-badge" alt="GPL 3.0 许可证"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-23806F?style=for-the-badge" alt="MIT 许可证"></a>
 </p>
 
 <p align="center">
@@ -162,11 +162,7 @@
 
 ### 为什么免费
 
-我开发这款应用是为了解决自己的截图难题，分享出来是因为其他人可能也有同样的困扰。它不收费，没有广告，没有捐款链接，也没有跟踪，我也不打算用它赚钱。我利用业余时间维护它，因此请不要期待固定的发布日期或有保障的技术支持。根据 GPL 许可证，任何人都可以独立延续这个项目。
-
-### 为什么选择 GPL
-
-我选择 GNU 通用公共许可证（GPL），是为了不让这份善意被滥用。任何人都可以使用、研究、修改和分享本应用。但无论是否修改，凡是分发某个版本的人，都必须同时提供其源代码，并给予所有人同样的自由。收费并不被禁止，但任何人都不得把本应用变成封闭产品，将他人拒之门外来牟利。
+我开发这款应用是为了解决自己的截图难题，分享出来是因为其他人可能也有同样的困扰。它不收费，没有广告，没有捐款链接，也没有跟踪，我也不打算用它赚钱。我利用业余时间维护它，因此请不要期待固定的发布日期或有保障的技术支持。根据 MIT 许可证，任何人都可以独立延续这个项目。
 
 ### 本应用的开发方式
 
@@ -263,6 +259,6 @@ Tesseract 以 Git 子模块形式位于 `third_party/`。请用 `git clone --rec
 
 ## 许可证
 
-[GPL-3.0-or-later](LICENSE) © 2026 m41z3
+[MIT 许可证](LICENSE) © 2026 m41z3。适用于 2.4.1 之后发布的所有版本。
 
 本应用还包含来自 Google、JetBrains 等的库，以及 Google Material Icons 的图标，均采用 Apache 2.0 许可证。完整列表见应用设置中的“许可”。

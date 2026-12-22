@@ -21,7 +21,7 @@
   <a href="https://github.com/m41z3/screenshot-organizer-android/releases/latest"><img src="https://img.shields.io/badge/Unduh-APK-12544B?style=for-the-badge&logo=android&logoColor=white" alt="Unduh: APK"></a>
   <img src="https://img.shields.io/badge/Android-11%2B-23806F?style=for-the-badge" alt="Android 11 atau lebih baru">
   <img src="https://img.shields.io/badge/Akses_internet-tidak_ada-23806F?style=for-the-badge" alt="Akses internet: tidak ada">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisensi-GPL--3.0-23806F?style=for-the-badge" alt="Lisensi: GPL 3.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisensi-MIT-23806F?style=for-the-badge" alt="Lisensi: MIT"></a>
 </p>
 
 <p align="center">
@@ -161,11 +161,7 @@ Aplikasi ini <b>tidak memiliki izin akses internet</b>. Aplikasi tidak dapat men
 
 ### Mengapa gratis
 
-Saya membuat aplikasi ini untuk mengatasi masalah tangkapan layar saya sendiri, dan membagikannya karena orang lain mungkin mengalami hal yang sama. Tidak ada harga, iklan, tautan donasi, atau pelacakan, dan saya tidak berniat mencari uang darinya. Saya merawatnya di waktu luang, jadi mohon jangan mengharapkan jadwal rilis tetap atau dukungan yang terjamin. Lisensi GPL memungkinkan siapa pun melanjutkan proyek ini secara mandiri.
-
-### Mengapa GPL
-
-Saya memilih GNU General Public License (GPL) agar niat baik ini tidak disalahgunakan. Siapa pun boleh menggunakan, mempelajari, mengubah, dan membagikan aplikasi ini. Namun, siapa pun yang menyebarkan suatu versi, diubah atau tidak, juga harus menyediakan kode sumbernya dan memberi semua orang kebebasan yang sama. Memungut biaya tidak dilarang, tetapi tidak seorang pun boleh menjadikan aplikasi ini produk tertutup dan menghalangi orang lain demi keuntungan.
+Saya membuat aplikasi ini untuk mengatasi masalah tangkapan layar saya sendiri, dan membagikannya karena orang lain mungkin mengalami hal yang sama. Tidak ada harga, iklan, tautan donasi, atau pelacakan, dan saya tidak berniat mencari uang darinya. Saya merawatnya di waktu luang, jadi mohon jangan mengharapkan jadwal rilis tetap atau dukungan yang terjamin. Lisensi MIT memungkinkan siapa pun melanjutkan proyek ini secara mandiri.
 
 ### Cara aplikasi ini dibuat
 
@@ -207,6 +203,6 @@ Laporan bug, gagasan, tinjauan kode, dan terjemahan yang lebih baik sangat diter
 
 ## Lisensi
 
-[GPL-3.0-or-later](LICENSE) © 2026 m41z3
+[Lisensi MIT](LICENSE) © 2026 m41z3. Lisensi ini berlaku untuk semua rilis setelah versi 2.4.1.
 
 Aplikasi ini juga berisi pustaka dari Google, JetBrains, dan lainnya, serta ikon dari Material Icons milik Google, semuanya berlisensi Apache 2.0. Daftar lengkapnya ada di setelan aplikasi, di bagian “Lisensi”.

@@ -93,7 +93,7 @@
     <string name="report_problem">Problem melden</string>
     <string name="report_problem_text">Öffnet GitHub im Browser</string>
     <string name="licenses">Lizenzen</string>
-    <string name="licenses_text">GPL-Lizenz und verwendete Bibliotheken</string>
+    <string name="licenses_text">MIT-Lizenz und verwendete Bibliotheken</string>
     <string name="session_gap">Pause zwischen Sitzungen</string>
     <string name="origin">Wie diese App entstanden ist</string>
     <string name="origin_text">Von m41z3 mit Hilfe von KI (Claude Opus 5.5) entwickelt. Nur die abschaltbare Texterkennung (Tesseract) liest, was auf deinen Bildern steht, und sie läuft ganz auf deinem Handy.</string>

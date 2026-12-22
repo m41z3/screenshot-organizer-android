@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 m41z3
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 
 package io.github.m41z3.screenshotorganizer.ocr
 

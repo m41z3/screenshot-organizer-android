@@ -93,7 +93,7 @@
     <string name="report_problem">সমস্যা জানান</string>
     <string name="report_problem_text">ব্রাউজারে GitHub খোলে</string>
     <string name="licenses">লাইসেন্স</string>
-    <string name="licenses_text">GPL লাইসেন্স ও ব্যবহৃত লাইব্রেরি</string>
+    <string name="licenses_text">MIT লাইসেন্স ও ব্যবহৃত লাইব্রেরি</string>
     <string name="session_gap">সেশনের মাঝের বিরতি</string>
     <string name="origin">এই অ্যাপ যেভাবে তৈরি</string>
     <string name="origin_text">m41z3 এআই-এর (Claude Opus 5.5) সাহায্যে তৈরি করেছেন। শুধু ঐচ্ছিক লেখা চেনার সুবিধা (Tesseract) আপনার ছবিতে কী আছে তা পড়ে, এবং এটি পুরোপুরি আপনার ফোনেই চলে।</string>

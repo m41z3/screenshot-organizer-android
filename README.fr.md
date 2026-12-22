@@ -21,7 +21,7 @@
   <a href="https://github.com/m41z3/screenshot-organizer-android/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-APK-12544B?style=for-the-badge&logo=android&logoColor=white" alt="Télécharger l’APK"></a>
   <img src="https://img.shields.io/badge/Android-11%2B-23806F?style=for-the-badge" alt="Android 11 ou version ultérieure">
   <img src="https://img.shields.io/badge/Acc%C3%A8s_Internet-aucun-23806F?style=for-the-badge" alt="Aucun accès à Internet">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-GPL--3.0-23806F?style=for-the-badge" alt="Licence GPL 3.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-23806F?style=for-the-badge" alt="Licence MIT"></a>
 </p>
 
 <p align="center">
@@ -162,11 +162,7 @@ L’application n’a **aucune autorisation d’accès à Internet**. Elle ne pe
 
 ### Pourquoi elle est gratuite
 
-J’ai créé cette application pour régler mon propre problème de captures d’écran, et je la partage parce que d’autres ont probablement le même. Elle n’a ni prix, ni publicité, ni lien de don, ni suivi, et je ne compte pas en tirer d’argent. Je m’en occupe pendant mon temps libre : n’attendez donc ni calendrier fixe ni assistance garantie. La licence GPL permet à chacun de poursuivre le projet de son côté.
-
-### Pourquoi la GPL
-
-J’ai choisi la licence publique générale GNU (GPL) pour que cette bonne volonté ne soit pas exploitée. Chacun peut utiliser, étudier, modifier et partager l’application. Mais quiconque en transmet une version, modifiée ou non, doit aussi proposer son code source et accorder à tous les mêmes libertés. Demander de l’argent n’est pas interdit, mais personne ne peut en faire un produit fermé et exclure les autres pour en tirer profit.
+J’ai créé cette application pour régler mon propre problème de captures d’écran, et je la partage parce que d’autres ont probablement le même. Elle n’a ni prix, ni publicité, ni lien de don, ni suivi, et je ne compte pas en tirer d’argent. Je m’en occupe pendant mon temps libre : n’attendez donc ni calendrier fixe ni assistance garantie. La licence MIT permet à chacun de poursuivre le projet de son côté.
 
 ### Comment cette application a été créée
 
@@ -263,6 +259,6 @@ Rapports d’erreurs, idées, relectures de code et meilleures traductions sont 
 
 ## Licence
 
-[GPL-3.0-or-later](LICENSE) © 2026 m41z3
+[Licence MIT](LICENSE) © 2026 m41z3. Elle s’applique à toutes les versions publiées après la 2.4.1.
 
 L’application contient aussi des bibliothèques de Google, JetBrains et d’autres, ainsi que des icônes issues des Material Icons de Google, toutes sous licence Apache 2.0. La liste complète se trouve dans les paramètres de l’application, sous « Licences ».

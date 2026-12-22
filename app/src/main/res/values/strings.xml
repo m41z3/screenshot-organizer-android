@@ -95,7 +95,7 @@
     <string name="report_problem">Report a problem</string>
     <string name="report_problem_text">Opens GitHub in your browser</string>
     <string name="licenses">Licenses</string>
-    <string name="licenses_text">GPL license and the libraries used</string>
+    <string name="licenses_text">MIT license and the libraries used</string>
     <string name="session_gap">Break between sessions</string>
     <string name="origin">How this app was made</string>
     <string name="origin_text">Developed by m41z3 with the help of AI (Claude Opus 5.5). Only the optional text recognition (Tesseract) reads what your images show, and it runs entirely on your phone.</string>

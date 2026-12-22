@@ -93,7 +93,7 @@
     <string name="report_problem">समस्या की रिपोर्ट करें</string>
     <string name="report_problem_text">ब्राउज़र में GitHub खोलता है</string>
     <string name="licenses">लाइसेंस</string>
-    <string name="licenses_text">GPL लाइसेंस और उपयोग की गई लाइब्रेरी</string>
+    <string name="licenses_text">MIT लाइसेंस और उपयोग की गई लाइब्रेरी</string>
     <string name="session_gap">सत्रों के बीच का अंतराल</string>
     <string name="origin">यह ऐप कैसे बना</string>
     <string name="origin_text">m41z3 ने AI (Claude Opus 5.5) की मदद से बनाया। केवल वैकल्पिक टेक्स्ट पहचान (Tesseract) आपके चित्रों की सामग्री पढ़ती है, और वह पूरी तरह आपके फ़ोन पर चलती है।</string>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 m41z3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 """Builds the README images in docs/ from the app views in app/build/readme.
 
 1. README_LANGUAGES=en,de,fr,ru,zh,es,pt,id,hi,bn,ar,ur ./gradlew testDebugUnitTest --tests '*ReadmeImagesTest*'
